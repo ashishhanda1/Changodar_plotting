@@ -60,3 +60,12 @@ python scripts/build_land_deck.py
 ```
 
 Translations live in `scripts/strings_hi.py` and `scripts/strings_gu.py` (English text is the key). Images need Noto Sans Devanagari / Gujarati fonts (`apt install fonts-noto-core`) and Pillow with raqm.
+
+## Premium brochure and 4-fold marketing brochure (Dec 2026)
+
+- `scripts/build_premium.py` builds `output/brochure/Aashiyana_Homes_Premium_Brochure_<Lang>.pdf` (A4 landscape, 13 pages)
+  and `Aashiyana_Homes_Marketing_Brochure_<Lang>.pdf` (4-fold, 2 sides x 4 panels of 100 x 210 mm) in English, Hindi and Gujarati.
+- Copy lives in `scripts/premium_strings.py` (plus the shared `brochure_strings.py`).
+- Images in `assets/brochure/premium/`: 3D master plan renders from `scripts/build_3d.py` (three.js, vendored in `assets/vendor/`),
+  AI artist's impressions (gate, common plots, road, utilities, upscaled 4x with ESRGAN), and the villa / common-plot
+  reference renders supplied by Ashish from the BTR project.
