@@ -148,6 +148,7 @@ p { margin: 0 }
 .price-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm }
 .price-row .lbl { font-size: 10pt; color: #5A6665 }
 .price-row .val { font-size: 24pt; font-weight: 800; color: #B5452F; line-height: 1.1 }
+.price-row .rate { font-size: 11pt; font-weight: 600; color: #0E4D4A; margin-top: 1mm }
 .price-row .call { text-align: right; font-size: 10pt; color: #5A6665 }
 .price-row .call b { display: block; font-size: 15pt; color: #0E4D4A }
 .disc { font-size: 7.5pt; color: #6B7473; margin-top: 4mm; line-height: 1.45 }
@@ -234,7 +235,7 @@ def page_html(lang):
   <div class="bottom">
     <div class="chips">{chips}</div>
     <div class="price-row">
-      <div><div class="lbl">{html.escape(t['from'])}</div><div class="val">{f(t['from_val'])}</div></div>
+      <div><div class="lbl">{html.escape(t['from'])}</div><div class="val">{f(t['from_val'])}</div><div class="rate">{f(t['rate'])}</div></div>
       <div class="call">{html.escape(t['contact_title'])}<b>{html.escape(t['phone'])}</b></div>
     </div>
     <p class="disc">{html.escape(t['disc_short'])}</p>
@@ -273,6 +274,7 @@ def page_html(lang):
 <section class="page"><div class="pad">
   <p class="kicker">{html.escape(t['p4_kicker'])}</p>
   <h2>{html.escape(t['p4_title'])}</h2>
+  <p class="lead" style="font-weight:600;color:#B5452F">{f(t['rate']).rstrip('*')}</p>
   <div class="plans">
     <div class="plan dp"><h4>{html.escape(t['dp_name'])}</h4><ul>{''.join(f'<li>{f(x)}</li>' for x in t['dp_lines'])}</ul></div>
     <div class="plan emi"><h4>{html.escape(t['emi_name'])}</h4><ul>{''.join(f'<li>{f(x)}</li>' for x in t['emi_lines'])}</ul></div>
