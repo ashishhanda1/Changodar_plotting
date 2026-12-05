@@ -2,7 +2,7 @@
 S = {
 "en": {
  "lang": "en", "font": "'Poppins'",
- "brand": "Changodar Plots",
+ "brand": "Aashiyana Homes",
  "place": "CHANGODAR · AHMEDABAD",
  "hero1": "Your own plot.",
  "hero2": "Your own home.",
@@ -57,7 +57,7 @@ S = {
 },
 "hi": {
  "lang": "hi", "font": "'Hind', 'Noto Sans Devanagari'",
- "brand": "चांगोदर प्लॉट्स",
+ "brand": "आशियाना होम्स",
  "place": "चांगोदर · अहमदाबाद",
  "hero1": "अपना प्लॉट।",
  "hero2": "अपना घर।",
@@ -112,7 +112,7 @@ S = {
 },
 "gu": {
  "lang": "gu", "font": "'Hind Vadodara', 'Noto Sans Gujarati'",
- "brand": "ચાંગોદર પ્લોટ્સ",
+ "brand": "આશિયાના હોમ્સ",
  "place": "ચાંગોદર · અમદાવાદ",
  "hero1": "પોતાનો પ્લોટ.",
  "hero2": "પોતાનું ઘર.",
