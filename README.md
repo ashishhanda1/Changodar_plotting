@@ -4,6 +4,11 @@ Plot sales plan for 25,000 sq yd of land divided into 150 sq yd plots (166 plots
 
 ## Files
 
+**v2 (actual layout, Option 5, Dec 2026):** `output/Plotting_Sales_Plan_v2.xlsx` and `output/Plotting_Sales_Plan_Summary_v2.pdf`
+use the architect's layout in `inputs/` (172 plots, priced on SBU area = net area / 0.61; 26,712 sq yd to sell; Rs 53.42 Cr gross at Rs 20,000).
+Adds a Plot Schedule sheet with every plot's area and price. Build: `python scripts/build_xlsx_v2.py`, recalculate with soffice, then `python scripts/build_pdf_v2.py`.
+The v1 files below are kept for comparison.
+
 - `output/Plotting_Sales_Plan.xlsx`: workbook with live formulas. Yellow cells are inputs.
   Sheets: Inputs, Commission Ladder, Plot & Revenue, Salesperson Tracker (30 people), Payment Plans (DP vs EMI), Profit Summary.
 - `output/Plotting_Sales_Plan_Summary.pdf`: 3-page summary of the plan.
