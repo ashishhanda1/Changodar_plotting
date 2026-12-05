@@ -46,7 +46,7 @@ V = dict(
     popular=f"{pop_yd:.1f}", popular_sqm=f"{pop_sqm:g}", popcount=pop_count, popsqft=f"{pop_sqm * 10.764:,.0f}",
     sup=f"{sup:.1f}", sell=inr(SELL), reg=inr(reg), dp=inr(sup * (SELL - DPDISC)),
     emi=inr(reg * (1 + RATE * TENURE / 12) / TENURE), dpdays=DPDAYS, dpdisc=DPDISC, rate=f"{RATE * 100:g}",
-    start=f"{start / 1e5:.1f}",
+    start=f"{start / 1e5:.1f}", cop=f"{cop:,.0f}",
 )
 FACTS = [f"{land:,.0f} SQM", f"{sum(AREAS):,.0f} SQM", f"{road:,.0f} SQM ({road/land*100:.1f}%)",
          f"{cop:,.0f} SQM ({cop/land*100:.1f}%)"]
@@ -63,13 +63,14 @@ ICON = {
  "water": '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/>',
  "power": '<path d="M13 2 5 14h6l-1 8 8-12h-6l1-8z"/>',
  "gate": '<path d="M3 21V9M21 21V9M3 9a9 6 0 0 1 18 0M7 21v-8M11 21v-9M13 21v-9M17 21v-8M2 21h20"/>',
+ "park": '<path d="M7 21v-5M7 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM17 21v-4M17 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 21h18"/>',
  "pin": '<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  "phone": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 }
 def icon(name, size=22, color="currentColor", sw=1.8):
     return (f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" '
             f'stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round">{ICON[name]}</svg>')
-AM_ICONS = ["road", "water", "power", "gate"]
+AM_ICONS = ["road", "water", "power", "gate", "park"]
 
 # ---------- cover illustration ----------
 def house(x, base, w, h, wall, roof, door="#0E4D4A"):
@@ -128,11 +129,11 @@ html, body { margin: 0; padding: 0 }
 body { font-family: FONT, 'Noto Sans', sans-serif; color: #1C2B2A; -webkit-print-color-adjust: exact; print-color-adjust: exact }
 .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; background: #FBF7EF }
 .page:last-child { page-break-after: auto }
-.pad { padding: 16mm 15mm 14mm }
+.pad { padding: 14mm 15mm 12mm }
 .kicker { font-size: 9.5pt; letter-spacing: .14em; font-weight: 700; color: #B5452F; margin: 0 0 2mm }
 h2 { font-size: 23pt; line-height: 1.2; margin: 0 0 5mm; color: #0E4D4A; font-weight: 700 }
 p { margin: 0 }
-.lead { font-size: 11.5pt; line-height: 1.6; color: #33403F }
+.lead { font-size: 11pt; line-height: 1.55; color: #33403F }
 /* cover */
 .cover { background: #0E4D4A; color: #FFF }
 .cover .top { display: flex; justify-content: space-between; align-items: center; padding: 13mm 15mm 0; font-size: 10pt; letter-spacing: .12em; font-weight: 600; color: #F6B940 }
@@ -142,9 +143,9 @@ p { margin: 0 }
 .cover .sub { margin: 5mm 15mm 0; font-size: 13pt; line-height: 1.5; color: #D7E7E4; max-width: 150mm }
 .cover .art { position: absolute; left: 0; right: 0; top: 92mm; padding: 0 4mm }
 .cover .bottom { position: absolute; left: 0; right: 0; bottom: 0; background: #FBF7EF; color: #1C2B2A; padding: 8mm 15mm 7mm }
-.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm }
-.chip { display: flex; align-items: center; gap: 2.5mm; font-size: 10pt; font-weight: 600; color: #0E4D4A; background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 2.8mm 3mm; line-height: 1.25 }
-.chip .ic { flex: none; width: 9mm; height: 9mm; border-radius: 50%; background: #0E4D4A; color: #F6B940; display: flex; align-items: center; justify-content: center }
+.chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm }
+.chip { display: flex; align-items: center; gap: 2mm; font-size: 9pt; font-weight: 600; color: #0E4D4A; background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 2.5mm 2.5mm; line-height: 1.25 }
+.chip .ic { flex: none; width: 8mm; height: 8mm; border-radius: 50%; background: #0E4D4A; color: #F6B940; display: flex; align-items: center; justify-content: center }
 .price-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6mm }
 .price-row .lbl { font-size: 10pt; color: #5A6665 }
 .price-row .val { font-size: 24pt; font-weight: 800; color: #B5452F; line-height: 1.1 }
@@ -153,21 +154,23 @@ p { margin: 0 }
 .price-row .call b { display: block; font-size: 15pt; color: #0E4D4A }
 .disc { font-size: 7.5pt; color: #6B7473; margin-top: 4mm; line-height: 1.45 }
 /* stats */
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 7mm 0 8mm }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin: 5mm 0 6mm }
 .stat { background: #0E4D4A; color: #FFF; border-radius: 3mm; padding: 5mm 4mm }
 .stat b { display: block; font-size: 22pt; line-height: 1.1; color: #F6B940; font-weight: 800 }
 .stat span { font-size: 9.5pt; line-height: 1.35; display: block; margin-top: 1.5mm; color: #E3EEEC }
 h3 { font-size: 15pt; color: #0E4D4A; margin: 0 0 4mm; font-weight: 700 }
-.am { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm }
-.amc { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 5mm; display: flex; gap: 4mm; align-items: flex-start }
+.am { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm }
+.facts td { padding: 1.6mm 3mm; font-size: 10pt }
+.amc:nth-child(5) { grid-column: 1 / -1 }
+.amc { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 4mm; display: flex; gap: 4mm; align-items: flex-start }
 .amc .ic { flex: none; width: 14mm; height: 14mm; border-radius: 3mm; background: #FDEBC7; color: #B5452F; display: flex; align-items: center; justify-content: center }
 .amc b { display: block; font-size: 12.5pt; color: #0E4D4A; margin-bottom: 1mm }
-.amc span { font-size: 10pt; line-height: 1.5; color: #44504F }
-.near { margin-top: 8mm; display: flex; gap: 4mm; align-items: center; background: #E6F0EE; border-radius: 3mm; padding: 5mm }
+.amc span { font-size: 9.5pt; line-height: 1.45; color: #44504F }
+.near { margin-top: 5mm; display: flex; gap: 4mm; align-items: center; background: #E6F0EE; border-radius: 3mm; padding: 4mm }
 .near .ic { flex: none; color: #0E4D4A }
 .near b { font-size: 12pt; color: #0E4D4A; display: block }
 .near span { font-size: 10.5pt; line-height: 1.5; color: #33403F }
-.foot { position: absolute; left: 15mm; right: 15mm; bottom: 8mm; font-size: 7.5pt; color: #7A8382; display: flex; justify-content: space-between }
+.foot { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; font-size: 7.5pt; color: #7A8382; display: flex; justify-content: space-between }
 /* layout page */
 .mapbox { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 4mm }
 .mapbox img { width: 100%; max-height: 138mm; object-fit: contain; display: block }
@@ -213,7 +216,7 @@ def page_html(lang):
     pg = lambda n: f'<div class="foot"><span>{html.escape(t["brand"])} · {html.escape(t["place"])}</span><span>{n} / 4</span></div>'
     chips = "".join(f'<div class="chip"><span class="ic">{icon(i, 18)}</span>{html.escape(c)}</div>' for i, c in zip(AM_ICONS, t["cover_chips"]))
     stats = "".join(f'<div class="stat"><b>{f(a)}</b><span>{f(b)}</span></div>' for a, b in t["stats"])
-    ams = "".join(f'<div class="amc"><span class="ic">{icon(i, 28)}</span><div><b>{html.escape(a)}</b><span>{html.escape(b)}</span></div></div>' for i, (a, b) in zip(AM_ICONS, t["am"]))
+    ams = "".join(f'<div class="amc"><span class="ic">{icon(i, 28)}</span><div><b>{f(a)}</b><span>{f(b)}</span></div></div>' for i, (a, b) in zip(AM_ICONS, t["am"]))
     mx = max(n for _, n in BAND_ROWS)
     rows = "".join(f'<tr><td>{lab} {html.escape(t["size_unit"])}</td><td class="n"><span class="bar" style="width:{n / mx * 28:.1f}mm"></span>{n}</td></tr>' for lab, n in BAND_ROWS)
     rows += f'<tr class="tot"><td>{html.escape(t["size_total"])}</td><td class="n">{V["plots"]}</td></tr>'
@@ -249,7 +252,7 @@ def page_html(lang):
   <div class="stats">{stats}</div>
   <h3>{html.escape(t['am_title'])}</h3>
   <div class="am">{ams}</div>
-  <h3 style="margin-top:8mm">{html.escape(t['facts_title'])}</h3>
+  <h3 style="margin-top:6mm">{html.escape(t['facts_title'])}</h3>
   <table class="facts">{facts}</table>
   <div class="near"><span class="ic">{icon('pin', 34)}</span><div><b>{html.escape(t['near_title'])}</b><span>{html.escape(t['near'])}</span></div></div>
 </div>{pg(2)}</section>
