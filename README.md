@@ -16,6 +16,8 @@ Carries the disclaimer that the project is conceptualised and not a live or read
 (numbers, size bands, RCC roads, 4 common plots, entry gate); page 2 is a plot directory with each plot's area and price.
 The map is traced from the layout PDF into `assets/brochure/site_geometry.json` by `scripts/extract_site_geometry.py` (OpenCV + Tesseract, checked against the area table);
 `python scripts/build_sitemap.py` draws it. The brochures' layout page uses the same map.
+**Master plan (illustrated):** `output/brochure/Aashiyana_Homes_Master_Plan_<Lang>.pdf` and `.png`, A3 landscape: same plots and numbers, plus grand entry gate
+and security cabin, tree-lined roads, boundary plantation, compound wall and landscaped common plots (proposed uses). Build: `python scripts/build_masterplan.py`.
 Build: `pip install playwright openpyxl && python scripts/build_brochure.py` (uses Chromium; fonts Poppins, Hind, Hind Vadodara from Google Fonts).
 
 - `output/Plotting_Sales_Plan.xlsx`: workbook with live formulas. Yellow cells are inputs.
