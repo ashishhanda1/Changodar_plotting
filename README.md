@@ -4,6 +4,22 @@ Plot sales plan for 25,000 sq yd of land divided into 150 sq yd plots (166 plots
 
 ## Files
 
+**v2 (actual layout, Option 5, Dec 2026):** `output/Plotting_Sales_Plan_v2.xlsx` and `output/Plotting_Sales_Plan_Summary_v2.pdf`
+use the architect's layout in `inputs/` (172 plots, priced on SBU area = net area / 0.61; 26,712 sq yd to sell; Rs 53.42 Cr gross at Rs 20,000).
+Adds a Plot Schedule sheet with every plot's area and price. Build: `python scripts/build_xlsx_v2.py`, recalculate with soffice, then `python scripts/build_pdf_v2.py`.
+The v1 files below are kept for comparison.
+
+**Brochure (affordable housing, Dec 2026):** `output/brochure/Changodar_Plots_Brochure_<English|Hindi|Gujarati>.pdf`, 4 A4 pages:
+cover, project and amenities (RCC roads, water and power connection to each plot, entry gate), layout and plot sizes, price and payment.
+Carries the disclaimer that the project is conceptualised and not a live or ready project. Copy is in `scripts/brochure_strings.py`.
+**Site map (customer plot locator):** `output/brochure/Aashiyana_Homes_Site_Map_<Lang>.pdf`, A3 landscape: page 1 is a colour-coded map of all 172 plots
+(numbers, size bands, RCC roads, 4 common plots, entry gate); page 2 is a plot directory with each plot's area and price.
+The map is traced from the layout PDF into `assets/brochure/site_geometry.json` by `scripts/extract_site_geometry.py` (OpenCV + Tesseract, checked against the area table);
+`python scripts/build_sitemap.py` draws it. The brochures' layout page uses the same map.
+**Master plan (illustrated):** `output/brochure/Aashiyana_Homes_Master_Plan_<Lang>.pdf` and `.png`, A3 landscape: same plots and numbers, plus grand entry gate
+and security cabin, tree-lined roads, boundary plantation, compound wall and landscaped common plots (proposed uses). Build: `python scripts/build_masterplan.py`.
+Build: `pip install playwright openpyxl && python scripts/build_brochure.py` (uses Chromium; fonts Poppins, Hind, Hind Vadodara from Google Fonts).
+
 - `output/Plotting_Sales_Plan.xlsx`: workbook with live formulas. Yellow cells are inputs.
   Sheets: Inputs, Commission Ladder, Plot & Revenue, Salesperson Tracker (30 people), Payment Plans (DP vs EMI), Profit Summary.
 - `output/Plotting_Sales_Plan_Summary.pdf`: 3-page summary of the plan.
@@ -44,3 +60,12 @@ python scripts/build_land_deck.py
 ```
 
 Translations live in `scripts/strings_hi.py` and `scripts/strings_gu.py` (English text is the key). Images need Noto Sans Devanagari / Gujarati fonts (`apt install fonts-noto-core`) and Pillow with raqm.
+
+## Premium brochure and 4-fold marketing brochure (Dec 2026)
+
+- `scripts/build_premium.py` builds `output/brochure/Aashiyana_Homes_Premium_Brochure_<Lang>.pdf` (A4 landscape, 13 pages)
+  and `Aashiyana_Homes_Marketing_Brochure_<Lang>.pdf` (4-fold, 2 sides x 4 panels of 100 x 210 mm) in English, Hindi and Gujarati.
+- Copy lives in `scripts/premium_strings.py` (plus the shared `brochure_strings.py`).
+- Images in `assets/brochure/premium/`: 3D master plan renders from `scripts/build_3d.py` (three.js, vendored in `assets/vendor/`),
+  AI artist's impressions (gate, common plots, road, utilities, upscaled 4x with ESRGAN), and the villa / common-plot
+  reference renders supplied by Ashish from the BTR project.
