@@ -2,7 +2,7 @@
 
 Usage: python scripts/build_brochure.py [en|hi|gu ...]   (default: all three)
 Reads plot data from inputs/Area_table_Option5.xlsx and the layout image from
-assets/brochure/layout_styled.png. Writes output/brochure/Changodar_Plots_Brochure_<Lang>.pdf
+the traced site map in assets/brochure/site_geometry.json. Writes output/brochure/Changodar_Plots_Brochure_<Lang>.pdf
 (and the HTML next to it). Needs Playwright + Chromium and internet for Google Fonts
 (Poppins, Hind, Hind Vadodara); Noto Sans Devanagari/Gujarati are the local fallback.
 """
@@ -13,6 +13,8 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, os.path.dirname(__file__))
 from brochure_strings import S
+from sitemap_strings import M
+import sitemap as SM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "output", "brochure")
@@ -119,8 +121,6 @@ def cover_svg(brand):
     p.append("</svg>")
     return "".join(p)
 
-with open(os.path.join(ROOT, "assets/brochure/layout_styled.png"), "rb") as fh:
-    LAYOUT = "data:image/png;base64," + base64.b64encode(fh.read()).decode()
 
 CSS = """
 @page { size: A4; margin: 0 }
@@ -173,12 +173,12 @@ h3 { font-size: 15pt; color: #0E4D4A; margin: 0 0 4mm; font-weight: 700 }
 .foot { position: absolute; left: 15mm; right: 15mm; bottom: 6mm; font-size: 7.5pt; color: #7A8382; display: flex; justify-content: space-between }
 /* layout page */
 .mapbox { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 4mm }
-.mapbox img { width: 100%; max-height: 138mm; object-fit: contain; display: block }
+.mapbox { padding: 2mm 3mm }
 .legend { display: flex; gap: 6mm; font-size: 9.5pt; margin-top: 3mm; color: #44504F; align-items: center; flex-wrap: wrap }
 .sw { display: inline-block; width: 5mm; height: 3.5mm; border-radius: 1mm; vertical-align: -0.5mm; margin-right: 1.5mm }
 .note { font-size: 8.5pt; color: #6B7473; margin-left: auto }
 .sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; align-items: start }
-.sizes th, .sizes td { padding: 1.8mm 3mm }
+.sizes th, .sizes td { padding: 1.4mm 3mm }
 table { border-collapse: collapse; width: 100% }
 th, td { padding: 2.2mm 3mm; font-size: 10.5pt; text-align: left; border-bottom: 1px solid #E3DCCD }
 th { background: #0E4D4A; color: #FFF; font-weight: 600 }
@@ -218,7 +218,7 @@ def page_html(lang):
     stats = "".join(f'<div class="stat"><b>{f(a)}</b><span>{f(b)}</span></div>' for a, b in t["stats"])
     ams = "".join(f'<div class="amc"><span class="ic">{icon(i, 28)}</span><div><b>{f(a)}</b><span>{f(b)}</span></div></div>' for i, (a, b) in zip(AM_ICONS, t["am"]))
     mx = max(n for _, n in BAND_ROWS)
-    rows = "".join(f'<tr><td>{lab} {html.escape(t["size_unit"])}</td><td class="n"><span class="bar" style="width:{n / mx * 28:.1f}mm"></span>{n}</td></tr>' for lab, n in BAND_ROWS)
+    rows = "".join(f'<tr><td><i class="sw" style="background:{SM.BANDS[k][3]}"></i>{lab} {html.escape(t["size_unit"])}</td><td class="n"><span class="bar" style="width:{n / mx * 28:.1f}mm"></span>{n}</td></tr>' for k, (lab, n) in enumerate(BAND_ROWS))
     rows += f'<tr class="tot"><td>{html.escape(t["size_total"])}</td><td class="n">{V["plots"]}</td></tr>'
     eg = "".join(f"<tr><td>{f(a)}</td><td>{f(b)}</td></tr>" for a, b in t["eg_rows"])
     steps = "".join(f'<div class="step"><i>{k}</i>{html.escape(s)}</div>' for k, s in enumerate(t["steps"], 1))
@@ -260,11 +260,10 @@ def page_html(lang):
 <section class="page"><div class="pad">
   <p class="kicker">{html.escape(t['p3_kicker'])}</p>
   <h2>{html.escape(t['p3_title'])}</h2>
-  <div class="mapbox"><img src="{LAYOUT}" alt="Site layout, Option 5"></div>
+  <div class="mapbox">{SM.svg(dict(zip(range(1, 173), AREAS)), {**t, **M[lang]})}</div>
   <div class="legend">
-    <span><i class="sw" style="background:#fff;border:1.5px solid #1F5F8C"></i>{html.escape(t['legend'][0])}</span>
-    <span><i class="sw" style="background:#CDE8C8"></i>{html.escape(t['legend'][1])}</span>
-    <span><i class="sw" style="background:#fff;border:1px solid #9AA3A8"></i>{html.escape(t['legend'][2])}</span>
+    <span><i class="sw" style="background:{SM.COP}"></i>{html.escape(t['legend'][1])}</span>
+    <span><i class="sw" style="background:{SM.ROAD}"></i>{html.escape(M[lang]['legend_road'])}</span>
     <span class="note">{html.escape(t['layout_note'])}</span>
   </div>
   <div class="sizes">
