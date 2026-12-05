@@ -9,6 +9,11 @@ use the architect's layout in `inputs/` (172 plots, priced on SBU area = net are
 Adds a Plot Schedule sheet with every plot's area and price. Build: `python scripts/build_xlsx_v2.py`, recalculate with soffice, then `python scripts/build_pdf_v2.py`.
 The v1 files below are kept for comparison.
 
+**Brochure (affordable housing, Dec 2026):** `output/brochure/Changodar_Plots_Brochure_<English|Hindi|Gujarati>.pdf`, 4 A4 pages:
+cover, project and amenities (RCC roads, water and power connection to each plot, entry gate), layout and plot sizes, price and payment.
+Carries the disclaimer that the project is conceptualised and not a live or ready project. Copy is in `scripts/brochure_strings.py`.
+Build: `pip install playwright openpyxl && python scripts/build_brochure.py` (uses Chromium; fonts Poppins, Hind, Hind Vadodara from Google Fonts).
+
 - `output/Plotting_Sales_Plan.xlsx`: workbook with live formulas. Yellow cells are inputs.
   Sheets: Inputs, Commission Ladder, Plot & Revenue, Salesperson Tracker (30 people), Payment Plans (DP vs EMI), Profit Summary.
 - `output/Plotting_Sales_Plan_Summary.pdf`: 3-page summary of the plan.
