@@ -284,7 +284,7 @@ def premium_html(lang):
 </div>{pn(12)}</section>
 
 <section class="pg"><div class="split" style="grid-template-columns:196mm 1fr">
- <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"><div class="tag" style="left:auto;right:5mm;bottom:12mm">{e(t['reach_cap'])}</div></div>
+ <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"></div>
  <div class="txt">{bgwaves()}{head(t['reach_h'])}<p class="lead">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div>
 </div>{pn(13)}</section>
 
@@ -381,8 +381,8 @@ def marketing_html(lang):
  <div class="pnl amp">{bgwaves('rgba(255,255,255,.06)')}{head(t['am_h'], '#fff')}<ul>{ams}</ul></div>
  <div class="pnl"><div class="ph mpimg"><img src="{img('mp3d_page.jpg')}" style="object-position:50% 70%"><div class="tag">{e(t['mp_cap'])}</div></div>
   <div class="txt" style="height:128mm">{bgwaves()}{head(t['mp_h'])}<p class="lead">{f(t['mp_p'])}</p>{lst(t['road_pts'][:2] + [t['util_pts'][0][0] + ' + ' + t['util_pts'][1][0] + ': ' + t['util_pts'][0][1]])}</div></div>
- <div class="pnl"><div class="ph" style="height:100mm"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"><div class="tag" style="bottom:3mm;left:3mm">{e(t['reach_cap'])}</div></div>
-  <div class="txt" style="height:110mm;justify-content:flex-start;padding-top:6mm">{bgwaves()}{head(t['reach_h'])}<p class="lead" style="font-size:7.6pt">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div></div>
+ <div class="pnl"><div class="ph" style="height:107mm"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"></div>
+  <div class="txt" style="height:103mm;justify-content:flex-start;padding-top:5mm">{bgwaves()}{head(t['reach_h'])}<p class="lead" style="font-size:7.6pt">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div></div>
  <div class="pnl ctc"><div class="brandmark"><div class="nm">{bu}</div><div class="pl">{e(s['place'])}</div></div>
   <div class="ratebox"><b>{f(t['rate'])}</b></div>
   <div class="pay">{pay}</div>
