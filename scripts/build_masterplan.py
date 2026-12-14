@@ -3,7 +3,7 @@
 Keeps the Option 5 plot geometry and numbers (assets/brochure/site_geometry.json) and adds a grand
 entry gate, tree-lined roads, a plantation belt along the compound wall and landscaped common plots.
 Usage: python scripts/build_masterplan.py [en|hi|gu ...]
-Writes output/brochure/Aashiyana_Homes_Master_Plan_<Lang>.pdf and .png (A3 landscape).
+Writes output/brochure/Aashray_Homes_Master_Plan_<Lang>.pdf and .png (A3 landscape).
 """
 import html, math, os, random, sys
 import cv2, numpy as np
@@ -210,7 +210,7 @@ def page(lang):
   <div><h3>{html.escape(t['legend_title'])}</h3><div class="leg">{leg}</div></div>
   <div><h3>{html.escape(t['am_title'])}</h3><div class="am">{am}</div></div>
   <p class="price">{html.escape(t['from'])} <b>{B.f(t['from_val'])}</b><br>{B.f(t['rate'])}</p>
-  <div class="contact"><small>{html.escape(t['contact_title'])} · {html.escape(t['contact_name'])}</small><b>{html.escape(t['phone'])}</b></div>
+  <div class="contact">{B.contact_box(t, "100%", "currentColor", "currentColor", "10pt")}</div>
 </aside></section></body></html>"""
 
 MP = {
@@ -240,7 +240,7 @@ def main(langs):
         exe = os.environ.get("CHROMIUM_PATH", "/opt/pw-browsers/chromium")
         b = p.chromium.launch(executable_path=exe) if os.path.exists(exe) else p.chromium.launch()
         for lang in langs:
-            base = os.path.join(B.OUT, f"Aashiyana_Homes_Master_Plan_{B.NAMES[lang]}")
+            base = os.path.join(B.OUT, f"Aashray_Homes_Master_Plan_{B.NAMES[lang]}")
             open(base + ".html", "w", encoding="utf-8").write(page(lang))
             pg = b.new_page(viewport={"width": 1588, "height": 1123}, device_scale_factor=2)
             pg.goto("file://" + base + ".html", wait_until="networkidle"); pg.evaluate("document.fonts.ready")

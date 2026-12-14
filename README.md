@@ -12,11 +12,11 @@ The v1 files below are kept for comparison.
 **Brochure (affordable housing, Dec 2026):** `output/brochure/Changodar_Plots_Brochure_<English|Hindi|Gujarati>.pdf`, 4 A4 pages:
 cover, project and amenities (RCC roads, water and power connection to each plot, entry gate), layout and plot sizes, price and payment.
 Carries the disclaimer that the project is conceptualised and not a live or ready project. Copy is in `scripts/brochure_strings.py`.
-**Site map (customer plot locator):** `output/brochure/Aashiyana_Homes_Site_Map_<Lang>.pdf`, A3 landscape: page 1 is a colour-coded map of all 172 plots
+**Site map (customer plot locator):** `output/brochure/Aashray_Homes_Site_Map_<Lang>.pdf`, A3 landscape: page 1 is a colour-coded map of all 172 plots
 (numbers, size bands, RCC roads, 4 common plots, entry gate); page 2 is a plot directory with each plot's area and price.
 The map is traced from the layout PDF into `assets/brochure/site_geometry.json` by `scripts/extract_site_geometry.py` (OpenCV + Tesseract, checked against the area table);
 `python scripts/build_sitemap.py` draws it. The brochures' layout page uses the same map.
-**Master plan (illustrated):** `output/brochure/Aashiyana_Homes_Master_Plan_<Lang>.pdf` and `.png`, A3 landscape: same plots and numbers, plus grand entry gate
+**Master plan (illustrated):** `output/brochure/Aashray_Homes_Master_Plan_<Lang>.pdf` and `.png`, A3 landscape: same plots and numbers, plus grand entry gate
 and security cabin, tree-lined roads, boundary plantation, compound wall and landscaped common plots (proposed uses). Build: `python scripts/build_masterplan.py`.
 Build: `pip install playwright openpyxl && python scripts/build_brochure.py` (uses Chromium; fonts Poppins, Hind, Hind Vadodara from Google Fonts).
 
@@ -63,8 +63,8 @@ Translations live in `scripts/strings_hi.py` and `scripts/strings_gu.py` (Englis
 
 ## Premium brochure and 4-fold marketing brochure (Dec 2026)
 
-- `scripts/build_premium.py` builds `output/brochure/Aashiyana_Homes_Premium_Brochure_<Lang>.pdf` (A4 landscape, 13 pages)
-  and `Aashiyana_Homes_Marketing_Brochure_<Lang>.pdf` (4-fold, 2 sides x 4 panels of 100 x 210 mm) in English, Hindi and Gujarati.
+- `scripts/build_premium.py` builds `output/brochure/Aashray_Homes_Premium_Brochure_<Lang>.pdf` (A4 landscape, 13 pages)
+  and `Aashray_Homes_Marketing_Brochure_<Lang>.pdf` (4-fold, 2 sides x 4 panels of 100 x 210 mm) in English, Hindi and Gujarati.
 - Copy lives in `scripts/premium_strings.py` (plus the shared `brochure_strings.py`).
 - Images in `assets/brochure/premium/`: 3D master plan renders from `scripts/build_3d.py` (three.js, vendored in `assets/vendor/`),
   AI artist's impressions (gate, common plots, road, utilities, upscaled 4x with ESRGAN), and the villa / common-plot

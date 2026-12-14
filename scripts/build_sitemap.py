@@ -1,7 +1,7 @@
 """Customer site map and plot directory (A3 landscape, 2 pages) in English, Hindi and Gujarati.
 
 Usage: python scripts/build_sitemap.py [en|hi|gu ...]
-Writes output/brochure/Aashiyana_Homes_Site_Map_<Lang>.pdf
+Writes output/brochure/Aashray_Homes_Site_Map_<Lang>.pdf
 """
 import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -74,7 +74,7 @@ def build(lang):
     <div><h3>{html.escape(t['legend_title'])}</h3><div class="leg">{leg}</div></div>
     <div><h3>{html.escape(t['cops_title'])}</h3><p class="cops">{cops}</p></div>
     <div class="how"><h3>{html.escape(t['how_title'])}</h3><ol>{how}</ol></div>
-    <div class="contact"><small>{html.escape(t['contact_title'])} · {html.escape(t['contact_name'])}</small><b>{html.escape(t['phone'])}</b></div>
+    <div class="contact">{B.contact_box(t, "100%", "currentColor", "currentColor", "10pt")}</div>
     <p class="disc">{html.escape(t['disc_short'])}</p>
   </aside></div></section>"""
     rows = []
@@ -102,7 +102,7 @@ def main(langs):
         exe = os.environ.get("CHROMIUM_PATH", "/opt/pw-browsers/chromium")
         b = p.chromium.launch(executable_path=exe) if os.path.exists(exe) else p.chromium.launch()
         for lang in langs:
-            hp = os.path.join(B.OUT, f"Aashiyana_Homes_Site_Map_{B.NAMES[lang]}.html")
+            hp = os.path.join(B.OUT, f"Aashray_Homes_Site_Map_{B.NAMES[lang]}.html")
             open(hp, "w", encoding="utf-8").write(build(lang))
             pg = b.new_page(); pg.goto("file://" + hp, wait_until="networkidle"); pg.evaluate("document.fonts.ready")
             pg.pdf(path=hp[:-5] + ".pdf", width="420mm", height="297mm", print_background=True, prefer_css_page_size=True)

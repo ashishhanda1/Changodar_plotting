@@ -59,6 +59,17 @@ assert sum(n for _, n in BAND_ROWS) == 172
 
 def f(s): return html.escape(s.format(**V))
 
+def contact_box(t, w="70mm", color="currentColor", line="rgba(0,0,0,.35)", size="9pt"):
+    """Blank rectangle where the seller writes their own name and mobile number."""
+    row = lambda lab: (f'<div style="display:flex;align-items:flex-end;gap:2mm;margin-top:3.2mm">'
+                       f'<span style="white-space:nowrap">{html.escape(lab)}:</span>'
+                       f'<span style="flex:1;border-bottom:.3mm solid {line};height:5mm"></span></div>')
+    return (f'<div class="cbox" style="width:{w};max-width:100%;border:.45mm solid {color};border-radius:1.5mm;'
+            f'padding:2.6mm 4mm 3.4mm;text-align:left;font-size:{size};color:{color};background:transparent">'
+            f'<div style="font-weight:700;letter-spacing:.02em">{html.escape(t["box_title"])}</div>'
+            f'{row(t["box_name"])}{row(t["box_phone"])}</div>')
+
+
 # ---------- icons (stroke SVG) ----------
 ICON = {
  "road": '<path d="M9 3 5 21M15 3l4 18M12 4v3M12 10v3M12 16v3"/>',
@@ -239,7 +250,7 @@ def page_html(lang):
     <div class="chips">{chips}</div>
     <div class="price-row">
       <div><div class="lbl">{html.escape(t['from'])}</div><div class="val">{f(t['from_val'])}</div><div class="rate">{f(t['rate'])}</div></div>
-      <div class="call">{html.escape(t['contact_title'])}<b>{html.escape(t['phone'])}</b></div>
+      <div class="call">{contact_box(t, "68mm", "#0E4D4A", "rgba(14,77,74,.45)", "9pt")}</div>
     </div>
     <p class="disc">{html.escape(t['disc_short'])}</p>
   </div>
@@ -284,7 +295,7 @@ def page_html(lang):
   <table class="eg"><caption>{f(t['eg_title'])}</caption>{eg}</table>
   <h3 style="margin-top:7mm">{html.escape(t['steps_title'])}</h3>
   <div class="steps">{steps}</div>
-  <div class="contact"><span class="ic">{icon('phone', 28)}</span><div><small>{html.escape(t['contact_title'])}</small><b>{html.escape(t['phone'])}</b></div><div class="who">{html.escape(t['contact_name'])}</div></div>
+  <div class="contact"><span class="ic">{icon('phone', 28)}</span>{contact_box(t, "100%", "#FFFFFF", "rgba(255,255,255,.7)", "10.5pt")}</div>
   <div class="fine">{fine}</div>
 </div>{pg(4)}</section>
 </body></html>"""

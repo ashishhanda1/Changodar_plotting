@@ -1,9 +1,9 @@
 """Premium brochure (A4 landscape, 13 pages) and 4-fold marketing brochure (2 x 4 panels)
-for Aashiyana Homes, in English, Hindi and Gujarati.
+for Aashray Homes, in English, Hindi and Gujarati.
 
 Usage: python scripts/build_premium.py [en hi gu]
-Writes output/brochure/Aashiyana_Homes_Premium_Brochure_<Lang>.pdf
-   and output/brochure/Aashiyana_Homes_Marketing_Brochure_<Lang>.pdf
+Writes output/brochure/Aashray_Homes_Premium_Brochure_<Lang>.pdf
+   and output/brochure/Aashray_Homes_Marketing_Brochure_<Lang>.pdf
 Images: assets/brochure/premium/ (3D master plan from build_3d.py, AI artist's impressions,
 and reference renders supplied by Ashish).
 """
@@ -91,9 +91,9 @@ def head(h, color=None):
 def lst(items, ic="check"):
     return '<ul class="lst">' + "".join(f"<li>{icon(ic, 14)}<span>{f(x)}</span></li>" for x in items) + "</ul>"
 
-def contact_block(t, s, dark=True):
-    return (f'<div class="cb"><div class="kick">{e(t["book"])}</div><div class="ph1">{e(s["phone"])}</div>'
-            f'<div class="who">{e(s["contact_name"])}</div></div>')
+def contact_block(t, s, w="95mm"):
+    return (f'<div class="cb"><div class="kick">{e(t["book"])}</div>'
+            f'<div style="margin-top:3mm;display:flex;justify-content:center">{B.contact_box(s, w, "#FFFFFF", "rgba(255,255,255,.75)", "11pt")}</div></div>')
 
 def size_rows(s):
     mx = max(n for _, n in B.BAND_ROWS)
@@ -374,7 +374,7 @@ def marketing_html(lang):
   <div class="pay">{pay}</div><div class="eg-t">{f(s['eg_title'])}</div><table class="eg">{eg_rows(s)}</table></div></div>
  <div class="pnl ctc"><div class="brandmark"><div class="nm">{bu}</div><div class="pl">{e(s['place'])}</div></div>
   {head(t['why_h'], '#fff')}<p class="lead" style="color:#DDE5E0;font-size:7.6pt">{f(t['why_p'])}</p>
-  {contact_block(t, s)}<div class="from">{f(t['from'])} · {f(t['rate'])}</div><div class="cta">{e(t['cta'])}</div>
+  {contact_block(t, s, '80mm')}<div class="from">{f(t['from'])} · {f(t['rate'])}</div><div class="cta">{e(t['cta'])}</div>
   <div class="fine">{fine(s, t)}</div></div>
 </section>
 </body></html>"""
@@ -386,7 +386,7 @@ def main(langs):
         b = p.chromium.launch(executable_path=exe, args=["--allow-file-access-from-files"])
         for lang in langs:
             for kind, fn in (("Premium", premium_html), ("Marketing", marketing_html)):
-                hp = os.path.join(OUT, f"Aashiyana_Homes_{kind}_Brochure_{NAMES[lang]}.html")
+                hp = os.path.join(OUT, f"Aashray_Homes_{kind}_Brochure_{NAMES[lang]}.html")
                 with open(hp, "w", encoding="utf-8") as fh: fh.write(fn(lang))
                 pg = b.new_page()
                 pg.goto("file://" + hp, wait_until="networkidle")

@@ -2,7 +2,7 @@
 S = {
 "en": {
  "lang": "en", "font": "'Poppins'",
- "brand": "Aashiyana Homes",
+ "brand": "Aashray Homes",
  "place": "CHANGODAR · AHMEDABAD",
  "hero1": "Your own plot.",
  "hero2": "Your own home.",
@@ -49,8 +49,7 @@ S = {
  "steps_title": "How to book",
  "steps": ["Visit the site", "Choose your plot", "Pick DP or EMI", "Book your plot"],
  "contact_title": "Call or WhatsApp",
- "contact_name": "Harman Ram",
- "phone": "+91 77779 99896",
+ "box_title": "For enquiries, contact", "box_name": "Name", "box_phone": "Mobile",
  "fine": [
    "* This project is conceptualised and should not be treated as a live or ready project. This brochure is not an offer or a contract.",
    "Plot numbers, layout, areas, amenities and prices are indicative and may change. Final details follow the approved plan and the sale agreement.",
@@ -59,7 +58,7 @@ S = {
 },
 "hi": {
  "lang": "hi", "font": "'Hind', 'Noto Sans Devanagari'",
- "brand": "आशियाना होम्स",
+ "brand": "आश्रय होम्स",
  "place": "चांगोदर · अहमदाबाद",
  "hero1": "अपना प्लॉट।",
  "hero2": "अपना घर।",
@@ -106,8 +105,7 @@ S = {
  "steps_title": "बुकिंग कैसे करें",
  "steps": ["साइट देखें", "अपना प्लॉट चुनें", "DP या EMI चुनें", "प्लॉट बुक करें"],
  "contact_title": "कॉल या WhatsApp करें",
- "contact_name": "हरमन राम",
- "phone": "+91 77779 99896",
+ "box_title": "जानकारी के लिए संपर्क करें", "box_name": "नाम", "box_phone": "मोबाइल",
  "fine": [
    "* यह प्रोजेक्ट एक परिकल्पना है, इसे चालू या तैयार प्रोजेक्ट न समझा जाए। यह ब्रोशर कोई ऑफ़र या अनुबंध नहीं है।",
    "प्लॉट नंबर, लेआउट, क्षेत्रफल, सुविधाएँ और कीमतें सांकेतिक हैं और बदल सकती हैं। अंतिम विवरण मंज़ूर नक्शे और बिक्री अनुबंध के अनुसार होंगे।",
@@ -116,7 +114,7 @@ S = {
 },
 "gu": {
  "lang": "gu", "font": "'Hind Vadodara', 'Noto Sans Gujarati'",
- "brand": "આશિયાના હોમ્સ",
+ "brand": "આશ્રય હોમ્સ",
  "place": "ચાંગોદર · અમદાવાદ",
  "hero1": "પોતાનો પ્લોટ.",
  "hero2": "પોતાનું ઘર.",
@@ -163,8 +161,7 @@ S = {
  "steps_title": "બુકિંગ કેવી રીતે કરવું",
  "steps": ["સાઇટ જુઓ", "તમારો પ્લોટ પસંદ કરો", "DP કે EMI પસંદ કરો", "પ્લોટ બુક કરો"],
  "contact_title": "કૉલ કે WhatsApp કરો",
- "contact_name": "હરમન રામ",
- "phone": "+91 77779 99896",
+ "box_title": "માહિતી માટે સંપર્ક કરો", "box_name": "નામ", "box_phone": "મોબાઇલ",
  "fine": [
    "* આ પ્રોજેક્ટ એક પરિકલ્પના છે, તેને ચાલુ કે તૈયાર પ્રોજેક્ટ ન ગણવો. આ બ્રોશર કોઈ ઓફર કે કરાર નથી.",
    "પ્લોટ નંબર, લેઆઉટ, વિસ્તાર, સુવિધાઓ અને કિંમતો સૂચક છે અને બદલાઈ શકે છે. અંતિમ વિગતો મંજૂર નકશા અને વેચાણ કરાર મુજબ રહેશે.",
