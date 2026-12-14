@@ -1,0 +1,106 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Aashray Homes BOOKING FORM cum EXPRESSION OF INTEREST (EOI)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Hind:wght@400;600;700&family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0 }
+body { font-family: 'Poppins', 'Noto Sans', sans-serif; color: #1C2B2A; font-size: 9pt;
+       -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always;
+        background: #FFF; padding: 8mm 11mm 10mm }
+.page:last-child { page-break-after: auto }
+.hd { display: flex; align-items: stretch; gap: 4mm; background: #0E4D4A; color: #FFF; border-radius: 2.5mm;
+      padding: 3.2mm 5mm; margin-bottom: 3mm }
+.hd .logo { flex: none; width: 15mm; height: 15mm; border-radius: 50%; background: #F6B940; color: #0E4D4A;
+            display: flex; align-items: center; justify-content: center }
+.hd .t { flex: 1 }
+.hd .brand { font-size: 16pt; font-weight: 800; line-height: 1.1 }
+.hd .place { font-size: 8.5pt; color: #D7E7E4; margin-top: .6mm }
+.hd h1 { margin: 1.4mm 0 0; font-size: 10.5pt; color: #F6B940; font-weight: 700; letter-spacing: .02em }
+.hd .meta { flex: none; width: 52mm; font-size: 8.5pt; display: flex; flex-direction: column; justify-content: center; gap: 2mm }
+.hd .meta .fl span:first-child { color: #FFF } .hd .meta .fl span:last-child { border-bottom-color: rgba(255,255,255,.7); color: #FFF }
+.promoter { display: flex; justify-content: space-between; font-size: 8.3pt; color: #44504F; margin: 0 0 2.5mm;
+            padding: 0 1mm }
+.promoter b { color: #0E4D4A }
+.sec { border: .3mm solid #CBD5D3; border-radius: 2mm; margin-bottom: 2.2mm; overflow: hidden }
+.sec > .st { background: #E6F0EE; color: #0E4D4A; font-weight: 700; font-size: 9.3pt; padding: 1.4mm 3mm;
+             display: flex; justify-content: space-between }
+.sec > .st small { font-weight: 400; color: #5A6665; font-size: 7.8pt }
+.sec > .bd { padding: 1mm 3mm 2.4mm }
+.row { display: flex; gap: 4mm }
+.row > * { flex: 1 }
+.fl { display: flex; align-items: flex-end; gap: 1.6mm; margin-top: 2.1mm; min-width: 0 }
+.fl > span:first-child { white-space: nowrap; color: #33403F }
+.fl > span:last-child { flex: 1; border-bottom: .25mm solid #7A8382; height: 4.6mm; min-width: 6mm;
+                         font-weight: 600; color: #0E4D4A; padding-left: 1mm }
+.boxes { display: inline-flex; gap: .6mm; vertical-align: bottom }
+.boxes i { display: inline-block; width: 4.2mm; height: 5mm; border: .25mm solid #7A8382; border-radius: .4mm }
+.photo { flex: none !important; width: 28mm; height: 32mm; border: .3mm dashed #7A8382; border-radius: 1.5mm;
+         display: flex; align-items: center; justify-content: center; text-align: center; font-size: 7.5pt;
+         color: #7A8382; margin-top: 2mm; line-height: 1.4 }
+.cb { display: inline-flex; align-items: center; gap: 1.4mm; margin-right: 4mm; white-space: nowrap }
+.cb i { display: inline-block; width: 3.6mm; height: 3.6mm; border: .3mm solid #0E4D4A; border-radius: .5mm }
+.opt { margin-top: 2.4mm; line-height: 1.5 }
+.note { margin-top: 2.2mm; background: #FDEBC7; color: #5A2A1E; border-radius: 1.5mm; padding: 1.8mm 3mm;
+        font-size: 8.3pt; line-height: 1.45 }
+.note b { color: #B5452F }
+.sig { display: flex; gap: 6mm; margin-top: 3mm }
+.sig > div { flex: 1; text-align: center; font-size: 8pt; color: #44504F }
+.sig .ln { height: 13mm; border-bottom: .3mm solid #33403F; margin-bottom: 1.2mm }
+.foot { position: absolute; left: 11mm; right: 11mm; bottom: 5mm; font-size: 7pt; color: #7A8382;
+        display: flex; justify-content: space-between; border-top: .2mm solid #E3DCCD; padding-top: 1.4mm }
+.draft { position: absolute; top: 3mm; right: 11mm; font-size: 7pt; color: #B5452F; font-weight: 700; letter-spacing: .1em }
+/* T&C */
+h2 { font-size: 12.5pt; color: #0E4D4A; margin: 0 0 2mm }
+ol.tc { margin: 0; padding-left: 5.5mm; font-size: 8.25pt; line-height: 1.5; color: #1C2B2A }
+ol.tc li { margin-bottom: 1.5mm; padding-left: 1mm }
+ol.tc li b { color: #0E4D4A }
+ol.tc li.key { background: #FFF6E2; border-left: 1mm solid #F6B940; margin-left: -1mm; padding: 1.4mm 2mm 1.4mm 2mm;
+               border-radius: 0 1.5mm 1.5mm 0 }
+.disc { border: .4mm solid #B5452F; border-radius: 2mm; padding: 2.4mm 3.4mm; margin: 2.6mm 0;
+        font-size: 8.3pt; line-height: 1.5; color: #5A2A1E; background: #FCF3F0 }
+.disc b { color: #B5452F } .disc .dt { display: block; font-weight: 700; color: #B5452F; font-size: 9pt; margin-bottom: .8mm }
+.decl { font-size: 8.5pt; line-height: 1.5; margin-top: 2mm; color: #1C2B2A }
+/* office / receipt */
+.cut { margin: 5mm 0 4mm; border-top: .35mm dashed #7A8382; position: relative; text-align: center }
+.cut span { position: relative; top: -2.3mm; background: #FFF; padding: 0 3mm; font-size: 7.5pt; color: #7A8382 }
+.rc { border: .4mm solid #0E4D4A; border-radius: 2.5mm; overflow: hidden }
+.rc .rh { background: #0E4D4A; color: #FFF; padding: 2.4mm 4mm; display: flex; justify-content: space-between; align-items: center }
+.rc .rh b { font-size: 12pt } .rc .rh span { color: #F6B940; font-weight: 700; font-size: 10pt }
+.rc .bd { padding: 1mm 4mm 3mm; font-size: 9pt }
+table.chk { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 8.5pt }
+table.chk td { border: .25mm solid #CBD5D3; padding: 1.6mm 2.4mm; height: 7mm }
+table.chk td:nth-child(2), table.chk td:nth-child(3) { width: 20mm; text-align: center }
+table.chk tr:first-child td { background: #E6F0EE; font-weight: 700; color: #0E4D4A; height: auto }
+</style></head><body><section class="page"><div class="hd"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div class="t">
+<div class="brand">Aashray Homes</div><div class="place">Residential plots · Changodar, Ahmedabad, Gujarat</div>
+<h1>BOOKING FORM cum EXPRESSION OF INTEREST (EOI)</h1></div>
+<div class="meta"><div class="fl"><span>Form No.</span><span></span></div><div class="fl"><span>Date</span><span></span></div></div></div>
+<div class="promoter"><span>Company: <b>Nebula Infraspace Pvt. Ltd.</b></span><span>Scheme: <b>Aashray Homes, Changodar, Ahmedabad</b></span></div>
+<div class="sec"><div class="st"><span>1. Applicant details</span></div><div class="bd"><div class="row"><div><div class="fl"><span>Full name (as per PAN)</span><span></span></div><div class="row"><div class="fl"><span>S/o, D/o, W/o</span><span></span></div><div class="fl" style="flex:0 0 52mm"><span>Date of birth</span><span></span></div></div><div class="row"><div class="fl"><span>Occupation</span><span></span></div><div class="fl" style="flex:0 0 62mm"><span>PAN</span><span></span></div></div><div class="fl"><span>Aadhaar no.</span><span></span></div></div><div class="photo">Affix recent<br>passport-size<br>photograph<br>of applicant</div></div><div class="fl"><span>Residential address</span><span></span></div><div class="fl"><span></span><span></span></div><div class="row"><div class="fl"><span>City</span><span></span></div><div class="fl" style="flex:0 0 45mm"><span>State</span><span></span></div><div class="fl" style="flex:0 0 38mm"><span>PIN</span><span></span></div></div><div class="row"><div class="fl"><span>Mobile</span><span></span></div><div class="fl"><span>Alternate mobile</span><span></span></div><div class="fl" style="flex:0 0 70mm"><span>Email</span><span></span></div></div></div></div><div class="sec"><div class="st"><span>2. Co-applicant details</span><small>(if any)</small></div><div class="bd"><div class="row"><div class="fl"><span>Name</span><span></span></div><div class="fl" style="flex:0 0 60mm"><span>Relation with applicant</span><span></span></div></div><div class="row"><div class="fl"><span>PAN</span><span></span></div><div class="fl"><span>Mobile</span><span></span></div><div class="fl"><span>Aadhaar no.</span><span></span></div></div></div></div><div class="sec"><div class="st"><span>3. Plot details (tentative)</span></div><div class="bd"><div class="row"><div class="fl"><span>Plot no. (tentative)</span><span></span></div><div class="fl"><span>Alternate plot no.</span><span></span></div><div class="fl" style="flex:0 0 62mm"><span>Approx. area (sq yd, SBU)</span><span></span></div></div><div class="row"><div class="fl"><span>Rate (Rs per sq yd, SBU)</span><span></span></div><div class="fl"><span>Approx. consideration (Rs)</span><span></span></div></div><div class="opt"><b>Preferred payment plan:</b>&nbsp; <span class="cb"><i></i>Down payment (full payment)</span><span class="cb"><i></i>EMI plan</span><span class="cb"><i></i>To be decided</span></div><div class="note"><b>Plot number and area are tentative.</b> The plot shown above is only the applicant's preference. Final plot number, plot area and consideration will be as per the final approved layout and the allotment letter. Stamp duty, registration charges, taxes and other charges are extra.</div></div></div><div class="sec"><div class="st"><span>4. EOI amount paid</span></div><div class="bd"><div class="row"><div class="fl" style="flex:0 0 60mm"><span>EOI amount (Rs)</span><span></span></div><div class="fl"><span>In words</span><span></span></div></div><div class="opt"><b>Mode:</b>&nbsp; <span class="cb"><i></i>Cheque</span><span class="cb"><i></i>Demand draft</span><span class="cb"><i></i>RTGS / NEFT / IMPS</span></div><div class="row"><div class="fl"><span>Cheque / DD / UTR no.</span><span></span></div><div class="fl" style="flex:0 0 42mm"><span>Dated</span><span></span></div><div class="fl"><span>Bank &amp; branch</span><span></span></div></div><div class="note">All cheques / demand drafts must be drawn in favour of <b>“Nebula Infraspace Pvt. Ltd.”</b> (account payee only). Bank transfers only to the company's own bank account. <b>No cash is accepted</b>, and the company is not responsible for any payment made to any individual or in any other name. Payment is subject to realisation.</div></div></div><div class="sec"><div class="st"><span>5. Sales partner / reference</span></div><div class="bd"><div class="row"><div class="fl"><span>Sales partner name</span><span></span></div><div class="fl" style="flex:0 0 70mm"><span>Mobile</span><span></span></div></div><div class="opt">How did you hear about us?&nbsp; <span class="cb"><i></i>Sales partner</span><span class="cb"><i></i>Friend / relative</span><span class="cb"><i></i>Site visit</span><span class="cb"><i></i>Social media</span><span class="cb"><i></i>Other</span></div></div></div>
+<div class="draft">DRAFT FOR REVIEW</div><div class="foot"><span>Aashray Homes · Nebula Infraspace Pvt. Ltd.</span><span>Page 1 / 3</span></div></section><section class="page"><div class="hd"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div class="t">
+<div class="brand">Aashray Homes</div><div class="place">Residential plots · Changodar, Ahmedabad, Gujarat</div>
+<h1>TERMS &amp; CONDITIONS OF EOI</h1></div>
+<div class="meta"><div class="fl"><span>Form No.</span><span></span></div><div class="fl"><span>Date</span><span></span></div></div></div>
+<h2>Terms and conditions</h2><ol class="tc"><li class=""><b>Nature of this form.</b> This form is only an Expression of Interest (EOI) by the applicant in the proposed scheme “Aashray Homes” at Changodar, Ahmedabad. It is not an allotment, an agreement to sell, or a sale of any plot, and it creates no right, title or interest in any plot or land in favour of the applicant.</li><li class="key"><b>Validity of 90 days.</b> This EOI is valid for <b>90 (ninety) days</b> from the date of this form (the “EOI Period”). Within the EOI Period the company will either invite the applicant to convert this EOI into a confirmed booking, or inform the applicant that it is not going ahead.</li><li class="key"><b>Full refund if the company does not go ahead.</b> If the company decides not to go ahead with the scheme, or with the allotment to the applicant, <b>for any reason whatsoever</b>, the <b>entire EOI amount will be refunded</b> to the applicant, without any deduction and without interest, within 30 days of such intimation. The same applies if no confirmed booking is offered by the end of the EOI Period. The applicant agrees to accept such refund as full and final settlement and shall have no other claim against the company.</li><li class=""><b>Conversion to booking.</b> On conversion, the EOI amount will be adjusted towards the booking amount / sale consideration of the plot allotted. Allotment will be by a separate allotment letter and agreement on the company's standard terms, which will then govern.</li><li class=""><b>Withdrawal by the applicant.</b> The applicant may withdraw this EOI by written request before it is converted into a booking. The EOI amount will then be refunded without interest within 30 days.</li><li class=""><b>Plot and rate.</b> The plot number is tentative and subject to availability on a first-come basis. The rate per sq yd entered on this form will apply to the final area of the plot allotted, if the booking is confirmed within the EOI Period. Stamp duty, registration, government taxes and levies, and other charges as per the allotment letter are payable extra by the applicant.</li><li class=""><b>Payments.</b> All payments shall be made only by cheque, demand draft or bank transfer in favour of <b>“Nebula Infraspace Pvt. Ltd.”</b>. Payments are subject to realisation. If a cheque is dishonoured, this EOI may be treated as cancelled. No cash shall be paid to any sales partner or employee.</li><li class=""><b>Approvals.</b> The scheme is subject to all required approvals and registrations, including under the Real Estate (Regulation and Development) Act, 2016 where applicable. No allotment or sale will be made before such approvals and registrations are in place.</li><li class=""><b>No transfer, no interest.</b> This EOI is personal to the applicant and cannot be transferred or assigned without the company's written consent. No interest is payable on the EOI amount.</li><li class=""><b>Communication and KYC.</b> The applicant will give true KYC documents (PAN, Aadhaar) and will inform the company of any change in address, mobile or email. Notices sent to the details on this form are valid.</li><li class=""><b>Jurisdiction.</b> This EOI is governed by the laws of India and courts at Ahmedabad shall have exclusive jurisdiction.</li></ol>
+<div class="disc"><span class="dt">Disclaimer: artistic presentation</span>All brochures, layouts, master plans, site maps, pictures, renderings, 3D views and other marketing material are an <b>artistic presentation only</b> and shall not be construed as project data, drawings, specifications, amenities or any representation or offer whatsoever. <b>The final layout, plot numbers, plot areas, roads, common plots and amenities are subject to change</b> as per approvals from the competent authorities and the company's final plans. The applicant is well aware of this and has not relied on such material in signing this form.</div>
+<div class="decl"><b>Declaration.</b> I / We have read and understood the above terms and conditions and the disclaimer, in a language I / we understand, and I / we agree to them. The details given in this form are true and correct.</div>
+<div class="sig"><div><div class="ln"></div>Signature of applicant</div><div><div class="ln"></div>Signature of co-applicant</div>
+<div><div class="ln"></div>For Nebula Infraspace Pvt. Ltd. (Authorised signatory)</div></div>
+<div class="row" style="margin-top:1mm"><div class="fl"><span>Place</span><span></span></div><div class="fl"><span>Date</span><span></span></div></div>
+<div class="draft">DRAFT FOR REVIEW</div><div class="foot"><span>Aashray Homes · Nebula Infraspace Pvt. Ltd.</span><span>Page 2 / 3</span></div></section><section class="page"><div class="hd"><div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></div><div class="t">
+<div class="brand">Aashray Homes</div><div class="place">Residential plots · Changodar, Ahmedabad, Gujarat</div>
+<h1>FOR OFFICE USE AND RECEIPT</h1></div>
+<div class="meta"><div class="fl"><span>Form No.</span><span></span></div><div class="fl"><span>Date</span><span></span></div></div></div>
+<div class="sec"><div class="st"><span>For office use only</span></div><div class="bd"><div class="row"><div class="fl"><span>Form received by</span><span></span></div><div class="fl" style="flex:0 0 55mm"><span>Received on</span><span></span></div></div><table class="chk"><tr><td>Documents received</td><td>Applicant</td><td>Co-applicant</td></tr><tr><td>PAN card (self-attested)</td><td></td><td></td></tr><tr><td>Aadhaar card (self-attested)</td><td></td><td></td></tr><tr><td>Passport-size photograph</td><td></td><td></td></tr><tr><td>Address proof (if different)</td><td></td><td></td></tr></table><div class="row"><div class="fl"><span>Payment realised (Rs)</span><span></span></div><div class="fl" style="flex:0 0 55mm"><span>Realised on</span><span></span></div></div><div class="opt"><b>EOI status:</b>&nbsp; <span class="cb"><i></i>Converted to booking</span><span class="cb"><i></i>Refunded</span><span class="cb"><i></i>Withdrawn</span></div><div class="row"><div class="fl"><span>Remarks</span><span></span></div></div><div class="sig"><div><div class="ln"></div>Sales partner / executive</div><div><div class="ln"></div>For Nebula Infraspace Pvt. Ltd. (Authorised signatory)</div></div></div></div>
+<div class="cut"><span>✂ cut here · applicant&#x27;s copy</span></div>
+<div class="rc"><div class="rh"><b>EOI RECEIPT</b><span>Aashray Homes</span></div><div class="bd">
+<div class="row"><div class="fl"><span>Form No.</span><span></span></div><div class="fl" style="flex:0 0 55mm"><span>Date</span><span></span></div></div>
+<div class="fl"><span>Received with thanks from Mr / Ms</span><span></span></div>
+<div class="row"><div class="fl" style="flex:0 0 70mm"><span>the sum of Rs</span><span></span></div><div class="fl"><span>Rupees (in words)</span><span></span></div></div>
+<div class="row"><div class="fl"><span>by cheque / DD / UTR no.</span><span></span></div><div class="fl" style="flex:0 0 45mm"><span>Dated</span><span></span></div><div class="fl"><span>Bank &amp; branch</span><span></span></div></div>
+<div class="row"><div class="fl"><span>Plot no. (tentative)</span><span></span></div><div class="fl"><span>Rate (Rs per sq yd, SBU)</span><span></span></div></div>
+<div class="note">towards the Expression of Interest for a plot in “Aashray Homes”, Changodar. This receipt is subject to realisation of the payment and to the terms and conditions of the EOI. It is not an allotment of any plot.</div>
+<div class="sig"><div style="flex:2"></div><div><div class="ln"></div>For Nebula Infraspace Pvt. Ltd. (Authorised signatory)</div></div>
+</div></div>
+<div class="draft">DRAFT FOR REVIEW</div><div class="foot"><span>Aashray Homes · Nebula Infraspace Pvt. Ltd.</span><span>Page 3 / 3</span></div></section></body></html>
