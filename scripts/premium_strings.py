@@ -2,6 +2,10 @@
 # {placeholders} are filled from build_brochure.V. Headlines are [small, script word, big].
 P = {
 "en": {
+ "reach_h": ["EASY", "to", "REACH"],
+ "reach_p": "Just {km} km from Prahladnagar, about 25 minutes by car. Head south on the SG Highway to Sarkhej, continue on the Sarkhej–Bavla Highway towards Changodar, and take the local road to the site.",
+ "reach_pts": ["Prahladnagar to Sarkhej on the SG Highway: about 5 km", "Sarkhej to Changodar on the Sarkhej–Bavla Highway: about 8 km", "Highway to the site on the local road: about 2 km"],
+ "reach_cap": "ROUTE FROM PRAHLADNAGAR · MAP DATA © OPENSTREETMAP",
  "tagline": "Your land. Your home. Your Aashray.",
  "cover_sub": "Affordable residential plots",
  "cover_line": "GATED PLOT COLONY · CHANGODAR · AHMEDABAD",
@@ -55,6 +59,10 @@ P = {
  "img_note": "Images are artist's impressions or reference images for illustration only.",
 },
 "hi": {
+ "reach_h": ["पहुँचना", "", "आसान"],
+ "reach_p": "प्रह्लादनगर से सिर्फ़ {km} कि.मी., कार से लगभग 25 मिनट। एसजी हाईवे पर दक्षिण की ओर सरखेज तक जाएँ, फिर सरखेज–बावला हाईवे पर चांगोदर की ओर चलें और लोकल रोड से साइट तक पहुँचें।",
+ "reach_pts": ["प्रह्लादनगर से सरखेज, एसजी हाईवे पर: लगभग 5 कि.मी.", "सरखेज से चांगोदर, सरखेज–बावला हाईवे पर: लगभग 8 कि.मी.", "हाईवे से साइट, लोकल रोड पर: लगभग 2 कि.मी."],
+ "reach_cap": "प्रह्लादनगर से रास्ता · MAP DATA © OPENSTREETMAP",
  "tagline": "आपकी ज़मीन। आपका घर। आपका आश्रय।",
  "cover_sub": "किफ़ायती रिहायशी प्लॉट",
  "cover_line": "गेटेड प्लॉट कॉलोनी · चांगोदर · अहमदाबाद",
@@ -108,6 +116,10 @@ P = {
  "img_note": "चित्र कलाकार की कल्पना या संदर्भ चित्र हैं, केवल समझाने के लिए।",
 },
 "gu": {
+ "reach_h": ["પહોંચવું", "", "સરળ"],
+ "reach_p": "પ્રહલાદનગરથી માત્ર {km} કિ.મી., કારમાં આશરે 25 મિનિટ. એસજી હાઇવે પર દક્ષિણ તરફ સરખેજ સુધી જાઓ, પછી સરખેજ–બાવળા હાઇવે પર ચાંગોદર તરફ આગળ વધો અને લોકલ રોડથી સાઇટ પર પહોંચો.",
+ "reach_pts": ["પ્રહલાદનગરથી સરખેજ, એસજી હાઇવે પર: આશરે 5 કિ.મી.", "સરખેજથી ચાંગોદર, સરખેજ–બાવળા હાઇવે પર: આશરે 8 કિ.મી.", "હાઇવેથી સાઇટ, લોકલ રોડ પર: આશરે 2 કિ.મી."],
+ "reach_cap": "પ્રહલાદનગરથી રસ્તો · MAP DATA © OPENSTREETMAP",
  "tagline": "તમારી જમીન. તમારું ઘર. તમારું આશ્રય.",
  "cover_sub": "પોસાય તેવા રહેણાંક પ્લોટ",
  "cover_line": "ગેટેડ પ્લોટ કોલોની · ચાંગોદર · અમદાવાદ",

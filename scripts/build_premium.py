@@ -18,7 +18,9 @@ from playwright.sync_api import sync_playwright
 ROOT, OUT, S, V = B.ROOT, B.OUT, B.S, B.V
 IMG = os.path.join(ROOT, "assets/brochure/premium")
 yd = [a * B.CONV for a in B.AREAS]
-V2 = dict(V, minyd=f"{min(yd):.0f}", maxyd=f"{max(yd):.0f}")
+import json as _json
+_R = _json.load(open(os.path.join(ROOT, "assets/brochure/roadmap/route_osrm.json")))["routes"][0]
+V2 = dict(V, minyd=f"{min(yd):.0f}", maxyd=f"{max(yd):.0f}", km=f"{_R['distance'] / 1000:.1f}")
 NAMES = {"en": "English", "hi": "Hindi", "gu": "Gujarati"}
 
 def f(s): return html.escape(s.format(**V2))
@@ -281,6 +283,11 @@ def premium_html(lang):
  <div class="txt">{bgwaves()}{head(t['why_h'])}<p class="lead">{f(t['why_p'])}</p>{lst(t['why_pts'], 'pin')}</div>
 </div>{pn(12)}</section>
 
+<section class="pg"><div class="split" style="grid-template-columns:196mm 1fr">
+ <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"><div class="tag" style="left:auto;right:5mm;bottom:12mm">{e(t['reach_cap'])}</div></div>
+ <div class="txt">{bgwaves()}{head(t['reach_h'])}<p class="lead">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div>
+</div>{pn(13)}</section>
+
 <section class="pg"><div class="back">
  <div class="brandmark"><div class="nm" style="font-size:30pt">{brand.upper() if lang=='en' else brand}</div><div class="pl">{e(s['place'])}</div></div>
  <div class="tg">{e(t['tagline'])}</div>
@@ -337,6 +344,11 @@ table.eg td:last-child{text-align:right;font-weight:600;color:var(--g);white-spa
 .ctc .fine{margin-top:7mm;font-size:5.2pt;line-height:1.5;color:#BFCBC4}
 .ctc .fine p{margin-bottom:.6mm}
 .mpimg{height:82mm}
+.ctc .ratebox{margin-top:7mm;border:.4mm solid var(--gold2);padding:2.4mm 5mm}
+.ctc .ratebox b{font-size:14pt;color:#fff}
+.ctc .pay{width:100%;margin-top:4mm}
+.ctc .pay div{background:rgba(255,255,255,.08);color:#DDE5E0;text-align:left}
+.ctc .pay b{color:var(--gold2)}
 .cap{font-size:6pt;color:var(--mut);text-align:center;margin-top:2mm}
 """
 
@@ -369,12 +381,12 @@ def marketing_html(lang):
  <div class="pnl amp">{bgwaves('rgba(255,255,255,.06)')}{head(t['am_h'], '#fff')}<ul>{ams}</ul></div>
  <div class="pnl"><div class="ph mpimg"><img src="{img('mp3d_page.jpg')}" style="object-position:50% 70%"><div class="tag">{e(t['mp_cap'])}</div></div>
   <div class="txt" style="height:128mm">{bgwaves()}{head(t['mp_h'])}<p class="lead">{f(t['mp_p'])}</p>{lst(t['road_pts'][:2] + [t['util_pts'][0][0] + ' + ' + t['util_pts'][1][0] + ': ' + t['util_pts'][0][1]])}</div></div>
- <div class="pnl"><div class="ph" style="height:66mm"><img src="{img('road.jpg')}"><div class="tag">{e(t['road_cap'])}</div></div>
-  <div class="txt" style="height:144mm;justify-content:flex-start;padding-top:6mm">{head(t['price_h'])}<p class="lead" style="font-size:7.6pt">{f(t['price_p'])}</p>
-  <div class="pay">{pay}</div><div class="eg-t">{f(s['eg_title'])}</div><table class="eg">{eg_rows(s)}</table></div></div>
+ <div class="pnl"><div class="ph" style="height:100mm"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"><div class="tag" style="bottom:3mm;left:3mm">{e(t['reach_cap'])}</div></div>
+  <div class="txt" style="height:110mm;justify-content:flex-start;padding-top:6mm">{bgwaves()}{head(t['reach_h'])}<p class="lead" style="font-size:7.6pt">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div></div>
  <div class="pnl ctc"><div class="brandmark"><div class="nm">{bu}</div><div class="pl">{e(s['place'])}</div></div>
-  {head(t['why_h'], '#fff')}<p class="lead" style="color:#DDE5E0;font-size:7.6pt">{f(t['why_p'])}</p>
-  {contact_block(t, s, '80mm')}<div class="from">{f(t['from'])} · {f(t['rate'])}</div><div class="cta">{e(t['cta'])}</div>
+  <div class="ratebox"><b>{f(t['rate'])}</b></div>
+  <div class="pay">{pay}</div>
+  {contact_block(t, s, '80mm')}<div class="from">{f(t['from'])}</div><div class="cta">{e(t['cta'])}</div>
   <div class="fine">{fine(s, t)}</div></div>
 </section>
 </body></html>"""
