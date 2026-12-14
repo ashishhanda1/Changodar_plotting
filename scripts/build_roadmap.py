@@ -33,13 +33,13 @@ LANDMARKS = [
 L = {
  "en": {"title": "ROUTE TO AASHRAY HOMES", "start": "PRAHLADNAGAR", "start2": "Start", "site": "AASHRAY HOMES",
         "arrive": "You have arrived", "arrive2": "172 plots · Changodar", "sg": "SG Highway", "nh": "Sarkhej–Bavla Highway",
-        "badge": "{km} km", "badge2": "from Prahladnagar · about 25 min by car", "km": "km"},
+        "badge": "About 25 min", "badge2": "by car from Prahladnagar", "km": "km"},
  "hi": {"title": "आश्रय होम्स का रास्ता", "start": "प्रह्लादनगर", "start2": "शुरुआत", "site": "आश्रय होम्स",
         "arrive": "आप पहुँच गए", "arrive2": "172 प्लॉट, चांगोदर", "sg": "एसजी हाईवे", "nh": "सरखेज–बावला हाईवे",
-        "badge": "{km} कि.मी.", "badge2": "प्रह्लादनगर से, कार से लगभग 25 मिनट", "km": "कि.मी."},
+        "badge": "लगभग 25 मिनट", "badge2": "प्रह्लादनगर से कार द्वारा", "km": "कि.मी."},
  "gu": {"title": "આશ્રય હોમ્સનો રસ્તો", "start": "પ્રહલાદનગર", "start2": "શરૂઆત", "site": "આશ્રય હોમ્સ",
         "arrive": "તમે પહોંચી ગયા", "arrive2": "172 પ્લોટ, ચાંગોદર", "sg": "એસજી હાઇવે", "nh": "સરખેજ–બાવળા હાઇવે",
-        "badge": "{km} કિ.મી.", "badge2": "પ્રહલાદનગરથી, કારમાં આશરે 25 મિનિટ", "km": "કિ.મી."},
+        "badge": "આશરે 25 મિનિટ", "badge2": "પ્રહલાદનગરથી કારમાં", "km": "કિ.મી."},
 }
 G, GOLD, GOLD2, INK, CREAM, WHITE = (29, 74, 57), (196, 154, 74), (227, 194, 127), (36, 48, 43), (251, 248, 241), (255, 255, 255)
 CREDIT = "Map data © OpenStreetMap contributors · Route indicative, not to scale"
@@ -104,7 +104,7 @@ def build(lang):
     d.line(R, fill=G, width=26, joint="curve")
     d.line(R, fill=GOLD2, width=7, joint="curve")
     # km markers every 5 km
-    acc, nxt = 0.0, 5.0
+    acc, nxt = 0.0, 1e9  # distance markers removed at Ashish's request
     for (a, b), (ga, gb) in zip(zip(R, R[1:]), zip(coords, coords[1:])):
         seg = math.hypot((gb[0] - ga[0]) * 102.3, (gb[1] - ga[1]) * 111.0)
         while seg > 0 and acc + seg >= nxt and nxt < dist - 1:
@@ -170,7 +170,7 @@ def build(lang):
     label(d, (ix, b[3] + 10), t["arrive"] + (" · " if lang == "en" else ", ") + t["arrive2"], font(lang, False, 46), fill=G, bg=WHITE, anchor="mt", border=G, pad=(24, 10))
     # title and distance badge (top left)
     tb = label(d, (80, 80), t["title"], font(lang, True, 66), bg=G, anchor="lt", border=GOLD, pad=(36, 18), r=10, bw=5)
-    kb = label(d, (80, tb[3] + 24), t["badge"].format(km=f"{dist:.1f}"), font(lang, True, 100), fill=G, bg=WHITE, anchor="lt", border=GOLD, pad=(32, 10), r=10, bw=5)
+    kb = label(d, (80, tb[3] + 24), t["badge"], font(lang, True, 84), fill=G, bg=WHITE, anchor="lt", border=GOLD, pad=(32, 10), r=10, bw=5)
     label(d, (80, kb[3] + 18), t["badge2"], font(lang, False, 46), fill=INK, bg=WHITE, anchor="lt", border=G, pad=(18, 10))
     # north arrow (top right)
     nx, ny = im.width - 160, 180
@@ -181,7 +181,7 @@ def build(lang):
     im.save(png)
     out = os.path.join(ROOT, "assets/brochure/premium", f"roadmap_{lang}.jpg")
     im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS).save(out, quality=80, optimize=True, progressive=True)
-    print("wrote", out, im.size, f"{dist:.1f} km")
+    print("wrote", out, im.size)
 
 if __name__ == "__main__":
     for lang in [a for a in sys.argv[1:] if not a.startswith("-")] or ["en", "hi", "gu"]:

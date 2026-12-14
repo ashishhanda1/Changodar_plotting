@@ -283,10 +283,7 @@ def premium_html(lang):
  <div class="txt">{bgwaves()}{head(t['why_h'])}<p class="lead">{f(t['why_p'])}</p>{lst(t['why_pts'], 'pin')}</div>
 </div>{pn(12)}</section>
 
-<section class="pg"><div class="split" style="grid-template-columns:196mm 1fr">
- <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"></div>
- <div class="txt">{bgwaves()}{head(t['reach_h'])}<p class="lead">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div>
-</div>{pn(13)}</section>
+
 
 <section class="pg"><div class="back">
  <div class="brandmark"><div class="nm" style="font-size:30pt">{brand.upper() if lang=='en' else brand}</div><div class="pl">{e(s['place'])}</div></div>
@@ -295,6 +292,10 @@ def premium_html(lang):
  <div class="from">{f(t['from'])} · {f(t['rate'])}</div>
  <div class="fine">{fine(s, t)}</div>
 </div></section>
+<section class="pg"><div class="split" style="grid-template-columns:196mm 1fr">
+ <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"></div>
+ <div class="txt">{bgwaves()}{head(t['reach_h'])}<p class="lead">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div>
+</div>{pn(14)}</section>
 </body></html>"""
 
 # ---------------------------------------------------------------- 4-fold marketing brochure
