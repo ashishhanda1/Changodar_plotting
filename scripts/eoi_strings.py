@@ -35,10 +35,12 @@ E["en"] = {
  "p": {
    "plot": "Plot no. (tentative)", "alt": "Alternate plot no.", "area": "Approx. area (sq yd, SBU)",
    "rate": "Rate (Rs per sq yd, SBU)", "total": "Approx. consideration (Rs)",
-   "plan": "Preferred payment plan:", "plans": ["Down payment (full payment)", "EMI plan", "To be decided"],
+   "dev": "Development charges: Rs 1,500 per sq yd (at present)", "devamt": "Approx. development charges (Rs)",
+   "loan": "Home loan?", "loans": ["Yes", "No"],
+   "plan": "Payment plan:", "plans": ["Down payment (full)", "EMI plan", "Not decided"],
    "note": "<b>Plot number and area are tentative.</b> The plot shown above is only the applicant's preference. "
            "Final plot number, plot area and consideration will be as per the final approved layout and the "
-           "allotment letter. Stamp duty, registration charges, taxes and other charges are extra.",
+           "allotment letter. Development charges, stamp duty, registration charges, taxes and other charges are extra.",
  },
  "m": {
    "amt": "EOI amount (Rs)", "words": "In words",
@@ -77,6 +79,12 @@ E["en"] = {
           "The rate per sq yd entered on this form will apply to the final area of the plot allotted, if the booking "
           "is confirmed within the EOI Period. Stamp duty, registration, government taxes and levies, and other "
           "charges as per the allotment letter are payable extra by the applicant."),
+  (True,  "<b>Development charges.</b> In addition to the plot rate, the applicant shall pay <b>development charges, "
+          "at present Rs 1,500 (Rupees one thousand five hundred) per sq yd</b> of the plot area, towards roads, water, power "
+          "and other common development. The rate applicable will be as stated in the allotment letter."),
+  (False, "<b>Home loan.</b> A home loan is subject to the applicant's own eligibility and the lender's approval. "
+          "The applicant has to apply for the loan himself / herself; the company will help by providing all required "
+          "project and plot documents. Rejection or delay of a loan shall not relieve the applicant of the payment schedule."),
   (False, f"<b>Payments.</b> All payments shall be made only by cheque, demand draft or bank transfer in favour of "
           f"<b>“{CO}”</b>. Payments are subject to realisation. If a cheque is dishonoured, this EOI may be treated as "
           "cancelled. No cash shall be paid to any sales partner or employee."),

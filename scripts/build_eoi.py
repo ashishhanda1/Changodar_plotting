@@ -41,14 +41,14 @@ body { font-family: FONT, 'Noto Sans', sans-serif; color: #1C2B2A; font-size: 9p
 .promoter { display: flex; justify-content: space-between; font-size: 8.3pt; color: #44504F; margin: 0 0 2.5mm;
             padding: 0 1mm }
 .promoter b { color: #0E4D4A }
-.sec { border: .3mm solid #CBD5D3; border-radius: 2mm; margin-bottom: 2.2mm; overflow: hidden }
+.sec { border: .3mm solid #CBD5D3; border-radius: 2mm; margin-bottom: 1.8mm; overflow: hidden }
 .sec > .st { background: #E6F0EE; color: #0E4D4A; font-weight: 700; font-size: 9.3pt; padding: 1.4mm 3mm;
              display: flex; justify-content: space-between }
 .sec > .st small { font-weight: 400; color: #5A6665; font-size: 7.8pt }
 .sec > .bd { padding: 1mm 3mm 2.4mm }
 .row { display: flex; gap: 4mm }
 .row > * { flex: 1 }
-.fl { display: flex; align-items: flex-end; gap: 1.6mm; margin-top: 2.1mm; min-width: 0 }
+.fl { display: flex; align-items: flex-end; gap: 1.6mm; margin-top: 1.9mm; min-width: 0 }
 .fl > span:first-child { white-space: nowrap; color: #33403F }
 .fl > span:last-child { flex: 1; border-bottom: .25mm solid #7A8382; height: 4.6mm; min-width: 6mm;
                          font-weight: 600; color: #0E4D4A; padding-left: 1mm }
@@ -63,21 +63,21 @@ body { font-family: FONT, 'Noto Sans', sans-serif; color: #1C2B2A; font-size: 9p
 .note { margin-top: 2.2mm; background: #FDEBC7; color: #5A2A1E; border-radius: 1.5mm; padding: 1.8mm 3mm;
         font-size: 8.3pt; line-height: 1.45 }
 .note b { color: #B5452F }
-.sig { display: flex; gap: 6mm; margin-top: 3mm }
+.sig { display: flex; gap: 6mm; margin-top: 1mm }
 .sig > div { flex: 1; text-align: center; font-size: 8pt; color: #44504F }
-.sig .ln { height: 13mm; border-bottom: .3mm solid #33403F; margin-bottom: 1.2mm }
+.sig .ln { height: 10mm; border-bottom: .3mm solid #33403F; margin-bottom: 1.2mm }
 .foot { position: absolute; left: 11mm; right: 11mm; bottom: 5mm; font-size: 7pt; color: #7A8382;
         display: flex; justify-content: space-between; border-top: .2mm solid #E3DCCD; padding-top: 1.4mm }
 .draft { position: absolute; top: 3mm; right: 11mm; font-size: 7pt; color: #B5452F; font-weight: 700; letter-spacing: .1em }
 /* T&C */
 h2 { font-size: 12.5pt; color: #0E4D4A; margin: 0 0 2mm }
-ol.tc { margin: 0; padding-left: 5.5mm; font-size: 8.25pt; line-height: 1.5; color: #1C2B2A }
-ol.tc li { margin-bottom: 1.5mm; padding-left: 1mm }
+ol.tc { margin: 0; padding-left: 5.5mm; font-size: 8pt; line-height: 1.45; color: #1C2B2A }
+ol.tc li { margin-bottom: 1.1mm; padding-left: 1mm }
 ol.tc li b { color: #0E4D4A }
 ol.tc li.key { background: #FFF6E2; border-left: 1mm solid #F6B940; margin-left: -1mm; padding: 1.4mm 2mm 1.4mm 2mm;
                border-radius: 0 1.5mm 1.5mm 0 }
-.disc { border: .4mm solid #B5452F; border-radius: 2mm; padding: 2.4mm 3.4mm; margin: 2.6mm 0;
-        font-size: 8.3pt; line-height: 1.5; color: #5A2A1E; background: #FCF3F0 }
+.disc { border: .4mm solid #B5452F; border-radius: 2mm; padding: 2mm 3.4mm; margin: 2mm 0;
+        font-size: 8pt; line-height: 1.45; color: #5A2A1E; background: #FCF3F0 }
 .disc b { color: #B5452F } .disc .dt { display: block; font-weight: 700; color: #B5452F; font-size: 9pt; margin-bottom: .8mm }
 .decl { font-size: 8.5pt; line-height: 1.5; margin-top: 2mm; color: #1C2B2A }
 /* office / receipt */
@@ -131,7 +131,9 @@ def page_html(lang):
     co = row(fl(a["co_name"]), fl(a["co_rel"], "60mm")) + row(fl(a["pan"]), fl(a["mob"]), fl(a["aadhaar"]))
     plot = row(fl(t["p"]["plot"]), fl(t["p"]["alt"]), fl(t["p"]["area"], "62mm")) + \
         row(fl(t["p"]["rate"]), fl(t["p"]["total"])) + \
-        '<div class="opt"><b>' + e(t["p"]["plan"]) + "</b>&nbsp; " + "".join(cb(x) for x in t["p"]["plans"]) + "</div>" + \
+        row(f'<div class="opt" style="flex:1.3"><b>{e(t["p"]["dev"])}</b></div>', fl(t["p"]["devamt"])) + \
+        '<div class="opt"><b>' + e(t["p"]["plan"]) + "</b>&nbsp; " + "".join(cb(x) for x in t["p"]["plans"]) + \
+        "&nbsp;&nbsp;<b>" + e(t["p"]["loan"]) + "</b>&nbsp; " + "".join(cb(x) for x in t["p"]["loans"]) + "</div>" + \
         f'<div class="note">{t["p"]["note"]}</div>'
     pay = row(fl(t["m"]["amt"], "60mm"), fl(t["m"]["words"])) + \
         '<div class="opt"><b>' + e(t["m"]["mode"]) + "</b>&nbsp; " + "".join(cb(x) for x in t["m"]["modes"]) + "</div>" + \
@@ -151,7 +153,7 @@ def page_html(lang):
 <div class="decl">{t['decl']}</div>
 <div class="sig"><div><div class="ln"></div>{e(t['sig1'])}</div><div><div class="ln"></div>{e(t['sig2'])}</div>
 <div><div class="ln"></div>{e(t['sig3'])}</div></div>
-<div class="row" style="margin-top:1mm">{fl(t['place_lbl'])}{fl(t['date'])}</div>
+<div class="row" style="margin-top:-1mm">{fl(t['place_lbl'])}{fl(t['date'])}</div>
 {foot(t, 2)}</section>"""
     # ---- page 3 ----
     o = t["o"]
