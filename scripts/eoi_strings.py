@@ -5,6 +5,15 @@ everything else is escaped. Add "hi" and "gu" dicts with the same keys to transl
 """
 CO = "Nebula Infraspace Pvt. Ltd."
 
+# Document control: bump REV (and add a line to REV_HISTORY) every time the form changes.
+DOC_NO = "AH-EOI-001"
+REV_HISTORY = [
+    ("00", "14 Dec 2026", "First draft"),
+    ("01", "15 Dec 2026", "Added development charges (Rs 1,500 per sq yd) and home loan clause"),
+    ("02", "15 Dec 2026", "Added document number and revision number"),
+]
+REV, REV_DATE = REV_HISTORY[-1][0], REV_HISTORY[-1][1]
+
 E = {}
 E["en"] = {
  "brand": "Aashray Homes",
@@ -17,6 +26,7 @@ E["en"] = {
  "form_no": "Form No.",
  "date": "Date",
  "page": "Page",
+ "doc": f"Doc. No. {DOC_NO} · Rev. {REV} · {REV_DATE}",
  "draft": "DRAFT FOR REVIEW",
  "photo": "Affix recent<br>passport-size<br>photograph<br>of applicant",
  "optional": "(if any)",

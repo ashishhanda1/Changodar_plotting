@@ -68,6 +68,8 @@ body { font-family: FONT, 'Noto Sans', sans-serif; color: #1C2B2A; font-size: 9p
 .sig .ln { height: 10mm; border-bottom: .3mm solid #33403F; margin-bottom: 1.2mm }
 .foot { position: absolute; left: 11mm; right: 11mm; bottom: 5mm; font-size: 7pt; color: #7A8382;
         display: flex; justify-content: space-between; border-top: .2mm solid #E3DCCD; padding-top: 1.4mm }
+.draft .dn { color: #0E4D4A; margin-right: 4mm; letter-spacing: .02em }
+.foot .dn { color: #0E4D4A }
 .draft { position: absolute; top: 3mm; right: 11mm; font-size: 7pt; color: #B5452F; font-weight: 700; letter-spacing: .1em }
 /* T&C */
 h2 { font-size: 12.5pt; color: #0E4D4A; margin: 0 0 2mm }
@@ -115,8 +117,9 @@ def header(t, sub=None):
 <h1>{e(sub or t['title'])}</h1></div>
 <div class="meta">{fl(t['form_no'])}{fl(t['date'])}</div></div>"""
 
-def foot(t, n): return (f'<div class="draft">{e(t["draft"])}</div><div class="foot"><span>{e(t["brand"])} · '
-                        f'{e(t["company"])}</span><span>{e(t["page"])} {n} / 3</span></div>')
+def foot(t, n): return (f'<div class="draft"><span class="dn">{e(t["doc"])}</span>{e(t["draft"])}</div>'
+                        f'<div class="foot"><span>{e(t["brand"])} · {e(t["company"])}</span>'
+                        f'<b class="dn">{e(t["doc"])}</b><span>{e(t["page"])} {n} / 3</span></div>')
 
 def page_html(lang):
     t = E[lang]
