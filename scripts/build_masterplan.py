@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build_brochure as B
 from sitemap import G, BANDS, band, GATE_XY
 from sitemap_strings import M
+import amenities as AM
+import doc_control as DC
 from playwright.sync_api import sync_playwright
 
 random.seed(7)
@@ -51,13 +53,10 @@ near_gate = lambda x, y: math.hypot(x - gx, y - gy) < 42
 ROAD_TREES = walk(road, 17, 3.6, skip=near_gate)
 belt = cv2.dilate(site, np.ones((int(15 * K),) * 2, np.uint8))
 BELT_TREES = walk(belt, 13, 0, skip=lambda x, y: abs(x - gx) < 34 and y > gy - 20)
-# trees inside the leftover open pieces
+# the leftover open pieces now hold amenities (amenities.py), so no random trees there
 OPEN_TREES = []
-for p in G["other"]:
-    m = np.zeros((H, W), np.uint8); raster([p], 255, m); m = cv2.erode(m, np.ones((9, 9), np.uint8))
-    ys, xs = np.nonzero(m)
-    for _ in range(max(1, len(xs) // 900)):
-        if len(xs): i = random.randrange(len(xs)); OPEN_TREES.append((xs[i] / K, ys[i] / K))
+# street lights along every road, set a little further in than the road trees
+LIGHTS = walk(road, 38, 7.5, skip=near_gate)
 
 def ring_trees(poly, inset, step):
     m = np.zeros((H, W), np.uint8); raster([poly], 255, m)
@@ -82,7 +81,9 @@ def tree(x, y, s=1.0, kind="tree"):
     r = 5 * s * random.uniform(0.85, 1.12)
     return f'<use href="#{kind}" x="{x - r:.1f}" y="{y - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}"/>'
 
-def masterplan_svg(t, crop=(205, 28, 930, 860)):
+COP_LABEL_XY = [(318, 404), (1040, 398), (1090, 620), (575, 616)]
+
+def masterplan_svg(t, crop=(205, 28, 930, 860), areas=True):
     x0, y0, w, h = crop
     o = [f'<svg viewBox="{x0} {y0} {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{html.escape(t["mp_title"])}" style="display:block">', DEFS]
     o.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="url(#grass)"/>')
@@ -98,41 +99,36 @@ def masterplan_svg(t, crop=(205, 28, 930, 860)):
     for n, d in G["plots"].items():
         col = BANDS[band(AREAS[int(n)] * B.CONV)][3]
         o.append(f'<polygon points="{P(d["poly"])}" fill="{col}" stroke="#FFFDF6" stroke-width="1.2" stroke-linejoin="round"/>')
-    # common plots: lawns with a walking path, trees round the edge and a centre feature
-    feat = ["garden", "park", "play", "ground"]
+    # common plots: lawns with trees round the edge (and a walking path except in the garden)
     for k, (name, d) in enumerate(G["cops"].items()):
         o.append(f'<polygon points="{P(d["poly"])}" fill="url(#lawn)" stroke="#7DBB6E" stroke-width="2" stroke-linejoin="round"/>')
         m = np.zeros((H, W), np.uint8); raster([d["poly"]], 255, m)
         path = walk(m, 3, 9)
-        if len(path) > 8:
+        if k != 0 and len(path) > 8:
             o.append(f'<polyline points="{P(path + path[:1])}" fill="none" stroke="#EBD9B4" stroke-width="3.2" stroke-linejoin="round"/>')
         for x, y in ring_trees(d["poly"], 4, 15):
             o.append(tree(x, y, 0.8, random.choice(["tree", "tree2"])))
-        cx, cy = d["c"]
-        f = feat[k]
-        if f == "play":
-            o.append(f'<g transform="translate({cx} {cy-16})"><rect x="-14" y="-9" width="28" height="18" rx="3" fill="#F2C14E"/><circle cx="-6" cy="0" r="4" fill="#E0723C"/><rect x="2" y="-5" width="8" height="10" fill="#3E8FB0"/></g>')
-        elif f == "ground":
-            o.append(f'<rect x="{cx-26}" y="{cy-34}" width="52" height="30" rx="3" fill="#B7DB9F" stroke="#FFFFFF" stroke-width="1.5"/><circle cx="{cx}" cy="{cy-19}" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.2"/><path d="M{cx} {cy-34} V{cy-4}" stroke="#FFFFFF" stroke-width="1.2"/>')
-        elif f == "garden":
-            o.append(f'<g transform="translate({cx} {cy-16})"><circle r="9" fill="#EBD9B4"/><circle r="5" fill="#F29BB0"/><circle r="2" fill="#FFF3B0"/></g>')
-        else:
-            o.append(f'<g transform="translate({cx} {cy-16})"><polygon points="-9,2 0,-8 9,2" fill="#B5452F"/><rect x="-7" y="2" width="14" height="7" fill="#F6E7C8"/></g>')
+    o.append(AM.features_svg())
     for x, y in OPEN_TREES:
         o.append(tree(x, y, 0.9, "tree2"))
     # tree-lined roads and the boundary plantation
     for x, y in ROAD_TREES:
         o.append(tree(x, y, 0.55))
+    for x, y in LIGHTS:
+        o.append(AM.lamp(x, y))
     for i, (x, y) in enumerate(BELT_TREES):
         o.append(tree(x, y, 0.95, "palm" if i % 4 == 0 else "tree"))
     # plot numbers
     for n, d in G["plots"].items():
         cx, cy = d["c"]
-        o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1C2B2A">{n}</text>')
+        if areas:
+            o.append(f'<text x="{cx}" y="{cy + 0.6}" font-size="8.6" font-weight="700" text-anchor="middle" fill="#1C2B2A">{n}</text>'
+                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{AREAS[int(n)] * B.CONV:.1f}</text>')
+        else:
+            o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1C2B2A">{n}</text>')
     # common plot labels
     for k, (name, d) in enumerate(G["cops"].items()):
-        cx, cy = d["c"]
-        if k == 2: cx, cy = cx + 22, cy + 34   # keep the COP 3 label off plots 90-91
+        cx, cy = COP_LABEL_XY[k]
         lab = t["cop_uses"][k]
         wpx = max(len(lab + d["sqm"].__str__()) * 4.6 + 22, len(t["cop_short"].format(n=k + 1)) * 5) + 12
         o.append(f'<rect x="{cx - wpx/2}" y="{cy - 2}" width="{wpx}" height="25" rx="4" fill="#FFFFFF" opacity=".92"/>'
@@ -154,6 +150,7 @@ def masterplan_svg(t, crop=(205, 28, 930, 860)):
     o.append(f'<g transform="translate({gx} {gy+52})"><rect x="-42" y="0" width="84" height="17" rx="3" fill="#0E4D4A"/>'
              f'<text x="0" y="11.8" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">{html.escape(t["gate"])}</text></g>')
     o.append(f'<text x="{gx + 28}" y="{y0 + h - 10}" font-size="8.5" font-weight="700" fill="#3B4A3E">{html.escape(t["to_main_road"])}</text>')
+    o.append(AM.markers_svg(8))
     o.append("</svg>")
     return "".join(o)
 
@@ -161,30 +158,48 @@ CSS = """
 @page { size: 420mm 297mm; margin: 0 }
 * { box-sizing: border-box }
 body { margin: 0; font-family: FONT, 'Noto Sans', sans-serif; color: #1C2B2A; -webkit-print-color-adjust: exact; print-color-adjust: exact }
-.page { width: 420mm; height: 297mm; overflow: hidden; display: grid; grid-template-columns: 1fr 96mm; grid-template-rows: 297mm; background: #FBF7EF }
+.page { width: 420mm; height: 297mm; overflow: hidden; display: grid; grid-template-columns: 1fr 104mm; grid-template-rows: 297mm; background: #FBF7EF }
 .map { padding: 8mm 6mm 6mm 8mm; display: flex; flex-direction: column }
 .map .box svg { width: 100%; height: 100% }
 .map .box { flex: 1; min-height: 0; border-radius: 4mm; overflow: hidden; display: flex; align-items: center; background: #CFE5BE; border: 1px solid #B9D7A4 }
 .map .note { font-size: 7.8pt; color: #6B7473; margin-top: 1.6mm }
-.side { background: #0E4D4A; color: #FFF; padding: 10mm 9mm 8mm; display: flex; flex-direction: column; gap: 3.8mm }
-.brand { color: #F6B940; font-weight: 800; font-size: 22pt; line-height: 1.1 }
+.side { background: #0E4D4A; color: #FFF; padding: 8mm 8mm 7mm; display: flex; flex-direction: column; gap: 2.6mm }
+.brand { color: #F6B940; font-weight: 800; font-size: 20pt; line-height: 1.1 }
 .place { font-size: 9.5pt; letter-spacing: .1em; color: #F6B940; font-weight: 600; margin-top: 1mm }
-h1 { margin: 2mm 0 0; font-size: 15pt; font-weight: 700; line-height: 1.25 }
+h1 { margin: 1.5mm 0 0; font-size: 14pt; font-weight: 700; line-height: 1.25 }
 .sub { font-size: 9.5pt; color: #D7E7E4; margin-top: 1.5mm; line-height: 1.45 }
 h3 { margin: 0 0 2mm; font-size: 10.5pt; color: #F6B940; font-weight: 700 }
-.leg { display: grid; grid-template-columns: 9mm 1fr auto; gap: 1.1mm 2.5mm; align-items: center; font-size: 9pt; line-height: 1.3 }
-.sw { width: 9mm; height: 5mm; border-radius: 1mm; display: block }
+.leg { display: grid; grid-template-columns: 9mm 1fr auto; gap: .45mm 2.5mm; align-items: center; font-size: 8.3pt; line-height: 1.2 }
+.sw { width: 9mm; height: 4.4mm; border-radius: 1mm; display: block }
 .leg .n { color: #D7E7E4; font-size: 8.5pt }
 .ic { display: flex; align-items: center; justify-content: center }
-.am { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 3mm; font-size: 8.8pt; line-height: 1.3; color: #E3EEEC }
+.am { display: grid; grid-template-columns: 1fr 1fr; gap: .8mm 3mm; font-size: 8.4pt; line-height: 1.3; color: #E3EEEC }
 .am span::before { content: "\\2713  "; color: #F6B940; font-weight: 700 }
-.contact { margin-top: auto; background: #FFF; color: #0E4D4A; border-radius: 3mm; padding: 3.5mm 5mm }
+.contact { margin-top: auto; background: #FFF; color: #0E4D4A; border-radius: 3mm; padding: 2.5mm 4mm }
 .contact small { display: block; font-size: 8.5pt; color: #5A6665 }
 .contact b { font-size: 15pt }
 .price { font-size: 10pt; color: #FFF; font-weight: 600 }
 .price b { color: #F6B940; font-size: 14pt }
 .disc { font-size: 7.2pt; line-height: 1.45; color: #B9D0CC }
+.key { display: grid; grid-template-columns: 1fr; gap: .55mm; font-size: 8.2pt; line-height: 1.25; color: #E3EEEC }
+.key div { display: flex; gap: 2mm; align-items: center }
+.key i { flex: none; width: 5mm; height: 5mm; border-radius: 50%; background: #F6B940; color: #0E4D4A; font-style: normal; font-weight: 800; font-size: 7.4pt; display: flex; align-items: center; justify-content: center }
+.stmt { width: 100%; border-collapse: collapse; font-size: 8.4pt; color: #E3EEEC }
+.stmt td { padding: .7mm 0; border-bottom: 1px solid rgba(255,255,255,.14) }
+.stmt td.v { text-align: right; font-weight: 600; color: #FFF; white-space: nowrap }
+.stmt tr:last-child td { border-bottom: 0; color: #F6B940; font-weight: 700 }
+.anote { font-size: 7.6pt; color: #B9D0CC; margin-top: 1mm; line-height: 1.35 }
 """
+
+LAMP_SVG = '<svg width="20" height="20" viewBox="-6 -6 12 12"><circle r="5" fill="#FFF4C2" opacity=".5"/><circle r="2.6" fill="#F6B940" stroke="#5E5A4A" stroke-width=".8"/></svg>'
+
+def area_rows(t):
+    land, road, cop, plots = B.land, B.road, B.cop, sum(B.AREAS)
+    sm = t["sqm"]
+    return [(t["stmt"][0].format(n=len(B.AREAS)), f"{plots:,.0f} {sm} ({plots / land * 100:.1f}%)"),
+            (t["stmt"][1], f"{road:,.0f} {sm} ({road / land * 100:.1f}%)"),
+            (t["stmt"][2], f"{cop:,.0f} {sm} ({cop / land * 100:.1f}%)"),
+            (t["stmt"][3], f"{land:,.0f} {sm}")]
 
 TREE_SVG = '<svg width="20" height="20" viewBox="-6 -6 12 12"><circle r="5" fill="#4E9A5B"/><circle cx="-1.5" cy="-1.5" r="2" fill="#8CCB7E"/></svg>'
 
@@ -198,8 +213,11 @@ def page(lang):
     leg += (f'<i class="sw" style="background:#7B848A"></i><span>{html.escape(t["legend_road"])}</span><span></span>'
             f'<i class="sw" style="background:#A9D79A"></i><span>{html.escape(t["legend_cop"])}</span><span></span>'
             f'<span class="ic">{TREE_SVG}</span><span>{html.escape(t["legend_trees"])}</span><span></span>'
+            f'<span class="ic">{LAMP_SVG}</span><span>{html.escape(AM.label(lang, "lights"))}</span><span></span>'
             f'<i class="sw" style="background:#E9D6AE;border:2px solid #B08D57"></i><span>{html.escape(t["legend_wall"])}</span><span></span>')
     am = "".join(f"<span>{html.escape(a)}</span>" for a in t["mp_amenities"])
+    key = "".join(f'<div><i>{n}</i><span>{html.escape(lab)}</span></div>' for n, lab in AM.items(lang))
+    stmt = "".join(f'<tr><td>{html.escape(a)}</td><td class="v">{v}</td></tr>' for a, v in area_rows(t))
     return f"""<!doctype html><html lang="{t['lang']}"><head><meta charset="utf-8"><title>{html.escape(t['brand'])}: {html.escape(t['mp_title'])}</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Hind:wght@400;600;700&family=Hind+Vadodara:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{css}</style></head><body><section class="page">
@@ -208,29 +226,40 @@ def page(lang):
   <div><div class="brand">{html.escape(t['brand'])}</div><div class="place">{html.escape(t['place'])}</div>
   <h1>{html.escape(t['mp_title'])}</h1></div>
   <div><h3>{html.escape(t['legend_title'])}</h3><div class="leg">{leg}</div></div>
-  <div><h3>{html.escape(t['am_title'])}</h3><div class="am">{am}</div></div>
+  <div><h3>{html.escape(AM.LABELS[lang]['title'])}</h3><div class="key">{key}</div></div>
+  <div><h3>{html.escape(t['at_every'])}</h3><div class="am">{am}</div></div>
+  <div><h3>{html.escape(t['stmt_title'])}</h3><table class="stmt">{stmt}</table><div class="anote">{html.escape(t['area_hint'])}</div></div>
   <p class="price">{html.escape(t['from'])} <b>{B.f(t['from_val'])}</b><br>{B.f(t['rate'])}</p>
-  <div class="contact">{B.contact_box(t, "100%", "currentColor", "currentColor", "10pt")}</div>
+  <div class="contact">{B.contact_box(t, "100%", "currentColor", "currentColor", "9pt")}</div>
 </aside></section></body></html>"""
 
 MP = {
  "en": {"mp_title": "Master plan", "to_main_road": "TO MAIN ROAD",
-        "cop_uses": ["Garden", "Green park", "Kids play area", "Multipurpose ground"],
+        "cop_uses": ["Garden", "Yoga lawn", "Kids' play area", "Multipurpose ground"],
+        "at_every": "Infrastructure", "stmt_title": "Area statement",
+        "stmt": ["{n} residential plots", "RCC internal roads", "4 common plots", "Total site area"],
+        "area_hint": "Inside each plot: plot number, and below it the plot area in sq yd. Area and price of every plot are in the plot directory.",
         "legend_trees": "Tree plantation", "legend_wall": "Compound wall",
-        "mp_amenities": ["Grand entry gate", "Security cabin", "RCC internal roads", "Tree-lined roads", "Water to every plot",
-                         "Power to every plot", "4 common plots", "Boundary plantation"],
+        "mp_amenities": ["RCC internal roads", "Tree-lined roads", "Water to every plot", "Power to every plot",
+                         "Boundary plantation", "Compound wall"],
         "mp_note": "Artist's impression based on the architect's layout. Not to scale. Plantation, landscaping and common plot uses are proposed and indicative."},
  "hi": {"mp_title": "मास्टर प्लान", "to_main_road": "मुख्य सड़क की ओर",
-        "cop_uses": ["बगीचा", "हरा पार्क", "बच्चों के खेलने की जगह", "बहुउपयोगी मैदान"],
+        "cop_uses": ["बगीचा", "योग लॉन", "बच्चों का खेल क्षेत्र", "बहुउपयोगी मैदान"],
+        "at_every": "बुनियादी सुविधाएँ", "stmt_title": "क्षेत्रफल विवरण",
+        "stmt": ["{n} रिहायशी प्लॉट", "RCC अंदरूनी सड़कें", "4 कॉमन प्लॉट", "कुल साइट क्षेत्रफल"],
+        "area_hint": "हर प्लॉट में: प्लॉट नंबर, और उसके नीचे वर्ग गज में प्लॉट का क्षेत्रफल। हर प्लॉट का क्षेत्रफल और कीमत प्लॉट सूची में है।",
         "legend_trees": "पेड़ लगाए जाएँगे", "legend_wall": "कंपाउंड वॉल",
-        "mp_amenities": ["भव्य एंट्री गेट", "सिक्योरिटी केबिन", "RCC अंदरूनी सड़कें", "पेड़ों से सजी सड़कें", "हर प्लॉट तक पानी",
-                         "हर प्लॉट तक बिजली", "4 कॉमन प्लॉट", "चारों ओर पेड़"],
+        "mp_amenities": ["RCC अंदरूनी सड़कें", "पेड़ों से सजी सड़कें", "हर प्लॉट तक पानी", "हर प्लॉट तक बिजली",
+                         "चारों ओर पेड़", "कंपाउंड वॉल"],
         "mp_note": "आर्किटेक्ट के लेआउट पर आधारित चित्रण। स्केल के अनुसार नहीं। पेड़, लैंडस्केपिंग और कॉमन प्लॉट के उपयोग प्रस्तावित और सांकेतिक हैं।"},
  "gu": {"mp_title": "માસ્ટર પ્લાન", "to_main_road": "મુખ્ય રસ્તા તરફ",
-        "cop_uses": ["બગીચો", "ગ્રીન પાર્ક", "બાળકોને રમવાની જગ્યા", "બહુહેતુક મેદાન"],
+        "cop_uses": ["બગીચો", "યોગ લોન", "બાળકોનો રમત વિસ્તાર", "બહુહેતુક મેદાન"],
+        "at_every": "માળખાકીય સુવિધાઓ", "stmt_title": "ક્ષેત્રફળ વિગત",
+        "stmt": ["{n} રહેણાંક પ્લોટ", "RCC આંતરિક રસ્તા", "4 કોમન પ્લોટ", "કુલ સાઇટ ક્ષેત્રફળ"],
+        "area_hint": "દરેક પ્લોટમાં: પ્લોટ નંબર, અને તેની નીચે ચો. વારમાં પ્લોટનું ક્ષેત્રફળ. દરેક પ્લોટનું ક્ષેત્રફળ અને કિંમત પ્લોટ યાદીમાં છે.",
         "legend_trees": "વૃક્ષારોપણ", "legend_wall": "કમ્પાઉન્ડ વોલ",
-        "mp_amenities": ["ભવ્ય એન્ટ્રી ગેટ", "સિક્યુરિટી કેબિન", "RCC આંતરિક રસ્તા", "વૃક્ષોવાળા રસ્તા", "દરેક પ્લોટ સુધી પાણી",
-                         "દરેક પ્લોટ સુધી વીજળી", "4 કોમન પ્લોટ", "ચારે બાજુ વૃક્ષો"],
+        "mp_amenities": ["RCC આંતરિક રસ્તા", "વૃક્ષોવાળા રસ્તા", "દરેક પ્લોટ સુધી પાણી", "દરેક પ્લોટ સુધી વીજળી",
+                         "ચારે બાજુ વૃક્ષો", "કમ્પાઉન્ડ વોલ"],
         "mp_note": "આર્કિટેક્ટના લેઆઉટ પર આધારિત ચિત્રણ. સ્કેલ મુજબ નથી. વૃક્ષો, લેન્ડસ્કેપિંગ અને કોમન પ્લોટના ઉપયોગ સૂચિત અને સૂચક છે."},
 }
 
@@ -244,6 +273,7 @@ def main(langs):
             open(base + ".html", "w", encoding="utf-8").write(page(lang))
             pg = b.new_page(viewport={"width": 1588, "height": 1123}, device_scale_factor=2)
             pg.goto("file://" + base + ".html", wait_until="networkidle"); pg.evaluate("document.fonts.ready")
+            DC.stamp(pg, "MP", lang, "bottom:auto;top:2.5mm")
             pg.pdf(path=base + ".pdf", width="420mm", height="297mm", print_background=True, prefer_css_page_size=True)
             pg.screenshot(path=base + ".png", full_page=False)
             print("wrote", base + ".pdf")

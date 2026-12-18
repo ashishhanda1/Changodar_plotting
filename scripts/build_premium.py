@@ -11,6 +11,9 @@ import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import build_brochure as B
 import sitemap as SM
+import build_masterplan as MPL
+import amenities as AM
+import doc_control as DC
 from sitemap_strings import M
 from premium_strings import P
 from playwright.sync_api import sync_playwright
@@ -35,9 +38,14 @@ EXTRA = {
  "light": '<path d="M12 21V8M12 8c0-3 2-5 5-5M17 3h3M17 3v3"/><circle cx="20" cy="7" r="1.5"/>',
  "kids": '<circle cx="12" cy="5" r="2"/><path d="M12 7v7M8 10h8M9 21l3-7 3 7"/>',
  "ground": '<rect x="3" y="6" width="18" height="12" rx="1"/><path d="M12 6v12"/><circle cx="12" cy="12" r="2.5"/>',
+ "gym": '<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',
+ "yoga": '<circle cx="12" cy="5" r="2"/><path d="M12 8v6M6 11l6 2 6-2M5 19c3-2 11-2 14 0"/>',
+ "temple": '<path d="M12 2v3M12 5l-5 7h10l-5-7zM6 12h12v9H6zM10 21v-4a2 2 0 0 1 4 0v4"/>',
+ "walk": '<circle cx="13" cy="4" r="2"/><path d="M11 21l2-6-3-3 1-5 4 3 3 1M8 12l2-4"/>',
+ "bench": '<path d="M4 10h16M4 14h16M6 14v5M18 14v5M6 10V7M18 10V7"/>',
 }
 B.ICON.update(EXTRA)
-AM_IC = ["gate", "shield", "road", "tree", "light", "water", "power", "park", "park", "tree", "kids", "ground"]
+AM_IC = ["gate", "shield", "road", "tree", "light", "water", "power", "park", "yoga", "gym", "kids", "walk", "ground", "temple", "bench"]
 USE_IC = ["park", "tree", "kids", "ground"]
 
 FONTS = {
@@ -152,6 +160,12 @@ PREM_CSS = """
 .st b{display:block;color:var(--g);font-size:9pt;line-height:1.3}
 .st span{font-size:7.4pt;color:var(--mut);line-height:1.4}
 .site{display:grid;grid-template-columns:150mm 1fr;height:100%}
+.mpl{display:grid;grid-template-columns:214mm 1fr;height:100%}
+.mpl .map{padding:4mm 0 4mm 4mm;display:flex;align-items:center;background:#CFE5BE}
+.mpl .map svg{width:100%;height:auto}
+.akey{display:grid;gap:1.1mm;margin-top:3mm;font-size:7.4pt;line-height:1.25;color:var(--ink)}
+.akey div{display:flex;gap:2mm;align-items:center}
+.akey i{flex:none;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--g);color:#F6B940;font-style:normal;font-weight:700;font-size:6.6pt;display:flex;align-items:center;justify-content:center}
 .site .map{padding:6mm 2mm 6mm 8mm;display:flex;align-items:center;justify-content:center;background:var(--cream)}
 .site .map svg{width:100%;height:100%;max-height:198mm}
 table.sz{width:100%;border-collapse:collapse;margin-top:5mm;font-size:8.6pt}
@@ -262,11 +276,18 @@ def premium_html(lang):
  <div class="ph"><img src="{img('mp3d_page_homes.jpg')}" style="object-position:45% 60%"><div class="tag">{e(t['colony_cap'])}</div></div>
 </div>{pn(9)}</section>
 
+<section class="pg"><div class="mpl">
+ <div class="map">{MPL.masterplan_svg({**s, **mm, **MPL.MP[lang]}, crop=(215, 35, 915, 835))}</div>
+ <div class="txt" style="padding:9mm 9mm 8mm">{bgwaves()}{head(t['amen_h'])}<p class="lead" style="font-size:8pt">{f(t['amen_p'])}</p>
+  <div class="akey">{''.join(f'<div><i>{n}</i><span>{e(lab)}</span></div>' for n, lab in AM.items(lang))}</div>
+  <div class="note">{e(MPL.MP[lang]['area_hint'])}</div></div>
+</div>{pn(10)}</section>
+
 <section class="pg"><div class="site">
  <div class="map">{mapsvg}</div>
  <div class="txt" style="padding:10mm 12mm">{bgwaves()}{head(t['site_h'])}<p class="lead">{f(t['site_p'])}</p>{legend}
   <table class="sz">{size_rows(s)}</table><div class="note">{e(s['layout_note'])}</div></div>
-</div>{pn(10)}</section>
+</div>{pn(11)}</section>
 
 <section class="pg"><div class="price">
  <div class="txt">{bgwaves()}{head(t['price_h'])}<p class="lead">{f(t['price_p'])}</p>
@@ -276,12 +297,12 @@ def premium_html(lang):
  <div class="txt" style="background:var(--cream)"><div class="eg-t">{f(s['eg_title'])}</div><table class="eg">{eg_rows(s)}</table>
   <div class="eg-t" style="margin-top:7mm">{e(s['steps_title'])}</div><div class="bk">{bk}</div>
   <div class="note" style="text-align:left">{e(s['fine'][2])}</div></div>
-</div>{pn(11)}</section>
+</div>{pn(12)}</section>
 
 <section class="pg"><div class="am-pg">
  <div class="am-side">{head(t['am_h'], '#fff')}<div class="am-grid">{ams}</div></div>
  <div class="txt">{bgwaves()}{head(t['why_h'])}<p class="lead">{f(t['why_p'])}</p>{lst(t['why_pts'], 'pin')}</div>
-</div>{pn(12)}</section>
+</div>{pn(13)}</section>
 
 
 
@@ -295,7 +316,7 @@ def premium_html(lang):
 <section class="pg"><div class="split" style="grid-template-columns:196mm 1fr">
  <div class="ph"><img src="{img('roadmap_' + lang + '.jpg')}" style="object-position:50% 50%"></div>
  <div class="txt">{bgwaves()}{head(t['reach_h'])}<p class="lead">{f(t['reach_p'])}</p>{lst(t['reach_pts'], 'pin')}</div>
-</div>{pn(14)}</section>
+</div>{pn(15)}</section>
 </body></html>"""
 
 # ---------------------------------------------------------------- 4-fold marketing brochure
@@ -405,6 +426,7 @@ def main(langs):
                 pg.goto("file://" + hp, wait_until="networkidle")
                 pg.evaluate("document.fonts.ready")
                 pdf = hp[:-5] + ".pdf"
+                DC.stamp(pg, "PB" if kind == "Premium" else "MB", lang)
                 pg.pdf(path=pdf, print_background=True, prefer_css_page_size=True)
                 pg.close(); os.remove(hp)
                 print("wrote", pdf, f"{os.path.getsize(pdf)/1e6:.1f} MB")

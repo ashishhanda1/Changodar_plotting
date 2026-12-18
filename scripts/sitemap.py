@@ -4,6 +4,7 @@ Plots are coloured by plot-area band, numbered, with roads, common plots and the
 Used by build_brochure.py and build_sitemap.py.
 """
 import html, json, os
+import amenities as AM
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = json.load(open(os.path.join(ROOT, "assets/brochure/site_geometry.json")))
@@ -21,7 +22,7 @@ def band(sqyd):
 
 def _pts(p): return " ".join(f"{x},{y}" for x, y in p)
 
-def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(232, 45, 888, 800)):
+def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(232, 45, 888, 800), show_areas=True, amenities=True):
     """areas_sqm: {plot_no: sqm}. t: strings with road, cop_label, gate keys."""
     x0, y0, w, h = crop
     o = [f'<svg viewBox="{x0} {y0} {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" '
@@ -37,7 +38,11 @@ def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(232, 4
         o.append(f'<polygon points="{_pts(d["poly"])}" fill="{col}"{stroke}/>')
     for n, d in G["plots"].items():
         cx, cy = d["c"]
-        o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="600" text-anchor="middle" fill="{INK}">{n}</text>')
+        if show_areas:
+            o.append(f'<text x="{cx}" y="{cy + 0.6}" font-size="8.6" font-weight="700" text-anchor="middle" fill="{INK}">{n}</text>'
+                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{areas_sqm[int(n)] * conv:.1f}</text>')
+        else:
+            o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="600" text-anchor="middle" fill="{INK}">{n}</text>')
     if show_labels:
         for k, (name, d) in enumerate(G["cops"].items(), 1):
             cx, cy = d["c"]
@@ -53,5 +58,7 @@ def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(232, 4
                  f'<circle cx="-18" cy="-7" r="3" fill="#F6B940"/><circle cx="18" cy="-7" r="3" fill="#F6B940"/>'
                  f'<rect x="-36" y="21" width="72" height="16" rx="3" fill="#0E4D4A"/>'
                  f'<text x="0" y="32.5" font-size="9" font-weight="700" text-anchor="middle" fill="#FFFFFF">{html.escape(t["gate"])}</text></g>')
+    if amenities:
+        o.append(AM.markers_svg(7, skip=("gate",) if show_labels else (), flat=True))
     o.append("</svg>")
     return "".join(o)

@@ -185,6 +185,12 @@ h3 { font-size: 15pt; color: #0E4D4A; margin: 0 0 4mm; font-weight: 700 }
 /* layout page */
 .mapbox { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 4mm }
 .mapbox { padding: 2mm 3mm }
+.mapbox.mp { padding: 0; overflow: hidden; background: #CFE5BE; display: flex; justify-content: center }
+.mapbox.mp svg { width: auto !important; height: 136mm }
+.akey { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1mm 3mm; margin-top: 2.5mm; font-size: 7.6pt; line-height: 1.2; color: #24302B }
+.akey div { display: flex; gap: 1.6mm; align-items: center }
+.akey i { flex: none; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #0E4D4A; color: #F6B940; font-style: normal; font-weight: 700; font-size: 6.4pt; display: flex; align-items: center; justify-content: center }
+.anote { font-size: 7pt; color: #6B7473; margin: 1.6mm 0 0 }
 .legend { display: flex; gap: 6mm; font-size: 9.5pt; margin-top: 3mm; color: #44504F; align-items: center; flex-wrap: wrap }
 .sw { display: inline-block; width: 5mm; height: 3.5mm; border-radius: 1mm; vertical-align: -0.5mm; margin-right: 1.5mm }
 .note { font-size: 8.5pt; color: #6B7473; margin-left: auto }
@@ -222,6 +228,8 @@ tr.tot td { font-weight: 700; background: #F3EDE0 }
 """
 
 def page_html(lang):
+    import build_masterplan as MPL   # imported here: build_masterplan imports this module
+    import amenities as AM
     t = S[lang]
     css = CSS.replace("FONT", t["font"])
     pg = lambda n: f'<div class="foot"><span>{html.escape(t["brand"])} · {html.escape(t["place"])}</span><span>{n} / 4</span></div>'
@@ -271,12 +279,9 @@ def page_html(lang):
 <section class="page"><div class="pad">
   <p class="kicker">{html.escape(t['p3_kicker'])}</p>
   <h2>{html.escape(t['p3_title'])}</h2>
-  <div class="mapbox">{SM.svg(dict(zip(range(1, 173), AREAS)), {**t, **M[lang]})}</div>
-  <div class="legend">
-    <span><i class="sw" style="background:{SM.COP}"></i>{html.escape(t['legend'][1])}</span>
-    <span><i class="sw" style="background:{SM.ROAD}"></i>{html.escape(M[lang]['legend_road'])}</span>
-    <span class="note">{html.escape(t['layout_note'])}</span>
-  </div>
+  <div class="mapbox mp">{MPL.masterplan_svg({**t, **M[lang], **MPL.MP[lang]}, crop=(215, 35, 915, 835))}</div>
+  <div class="akey">{''.join(f'<div><i>{n}</i><span>{html.escape(lab)}</span></div>' for n, lab in AM.items(lang))}</div>
+  <p class="anote">{html.escape(MPL.MP[lang]['area_hint'])} {html.escape(t['layout_note'])}</p>
   <div class="sizes">
     <div><h3>{html.escape(t['size_title'])}</h3>
       <table><tr><th>{html.escape(t['size_head'][0])}</th><th class="n">{html.escape(t['size_head'][1])}</th></tr>{rows}</table></div>
@@ -312,6 +317,8 @@ def main(langs):
             pg.goto("file://" + hp, wait_until="networkidle")
             pg.evaluate("document.fonts.ready")
             pdf = hp[:-5] + ".pdf"
+            import doc_control as DC
+            DC.stamp(pg, "BR", lang)
             pg.pdf(path=pdf, format="A4", print_background=True, prefer_css_page_size=True)
             print("wrote", pdf)
         b.close()

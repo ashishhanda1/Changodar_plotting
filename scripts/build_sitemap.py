@@ -8,6 +8,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import build_brochure as B
 from sitemap import svg, BANDS, band, ROAD, COP, OPEN, G
 from sitemap_strings import M
+import amenities as AM
+import doc_control as DC
 from playwright.sync_api import sync_playwright
 
 AREAS = {int(n): a for n, a in zip(range(1, 173), B.AREAS)}
@@ -30,7 +32,10 @@ h3 { margin: 0 0 2.5mm; font-size: 11.5pt; color: #F6B940; font-weight: 700 }
 .leg { display: grid; grid-template-columns: 8mm 1fr auto; gap: 1.6mm 3mm; align-items: center; font-size: 10pt }
 .sw { width: 8mm; height: 5mm; border-radius: 1mm; display: block }
 .leg .n { color: #D7E7E4; font-size: 9pt }
-.cops { font-size: 9.5pt; line-height: 1.6; color: #E3EEEC }
+.cops { font-size: 8pt; line-height: 1.45; color: #B9D0CC; margin: 1.5mm 0 0 }
+.key { display: grid; gap: .5mm; font-size: 8.4pt; line-height: 1.2; color: #E3EEEC }
+.key div { display: flex; gap: 2mm; align-items: center }
+.key i { flex: none; width: 4.6mm; height: 4.6mm; border-radius: 50%; background: #F6B940; color: #0E4D4A; font-style: normal; font-weight: 800; font-size: 7pt; display: flex; align-items: center; justify-content: center }
 .how ol { margin: 0; padding-left: 5mm; font-size: 9.5pt; line-height: 1.55; color: #E3EEEC }
 .contact { margin-top: auto; background: #FFF; color: #0E4D4A; border-radius: 3mm; padding: 4mm 5mm }
 .contact small { display: block; font-size: 9pt; color: #5A6665 }
@@ -66,13 +71,14 @@ def build(lang):
             f'<i class="sw" style="background:{COP}"></i><span>{html.escape(t["legend_cop"])}</span><span></span>'
             f'<i class="sw" style="background:{OPEN}"></i><span>{html.escape(t["legend_open"])}</span><span></span>')
     cops = "<br>".join(f'{html.escape(t["cop_short"].format(n=k))}: {d["sqm"]} {html.escape(t["sqm"])}' for k, d in enumerate(G["cops"].values(), 1))
+    key = "".join(f'<div><i>{n}</i><span>{html.escape(lab)}</span></div>' for n, lab in AM.items(lang))
     how = "".join(f"<li>{html.escape(x)}</li>" for x in t["how"])
     page1 = f"""<section class="page"><div class="wrap">
   <div class="map"><div class="box">{svg(AREAS, t)}</div><p class="note">{html.escape(t['map_note'])} {html.escape(t['layout_note'])}</p></div>
   <aside class="side">
     <div><div class="brand">{html.escape(t['brand'])}</div><h1>{html.escape(t['sm_title'])}</h1><p class="sub">{f(t['sm_sub'])}</p></div>
     <div><h3>{html.escape(t['legend_title'])}</h3><div class="leg">{leg}</div></div>
-    <div><h3>{html.escape(t['cops_title'])}</h3><p class="cops">{cops}</p></div>
+    <div><h3>{html.escape(AM.LABELS[lang]['title'])}</h3><div class="key">{key}</div></div>
     <div class="how"><h3>{html.escape(t['how_title'])}</h3><ol>{how}</ol></div>
     <div class="contact">{B.contact_box(t, "100%", "currentColor", "currentColor", "10pt")}</div>
     <p class="disc">{html.escape(t['disc_short'])}</p>
@@ -105,6 +111,7 @@ def main(langs):
             hp = os.path.join(B.OUT, f"Aashray_Homes_Site_Map_{B.NAMES[lang]}.html")
             open(hp, "w", encoding="utf-8").write(build(lang))
             pg = b.new_page(); pg.goto("file://" + hp, wait_until="networkidle"); pg.evaluate("document.fonts.ready")
+            DC.stamp(pg, "SM", lang, "bottom:auto;top:2.5mm")
             pg.pdf(path=hp[:-5] + ".pdf", width="420mm", height="297mm", print_background=True, prefer_css_page_size=True)
             print("wrote", hp[:-5] + ".pdf")
         b.close()

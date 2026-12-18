@@ -27,7 +27,7 @@ data = {
     "cops": [{"poly": d["poly"], "c": d["c"]} for d in G["cops"].values()],
     "copPaths": cop_paths,
     "roadTrees": MPL.ROAD_TREES, "beltTrees": MPL.BELT_TREES, "copTrees": cop_trees, "openTrees": MPL.OPEN_TREES,
-    "gate": GATE_XY, "brand": B.S[lang]["brand"], "homes": homes,
+    "gate": GATE_XY, "lights": MPL.LIGHTS, "brand": B.S[lang]["brand"], "homes": homes,
 }
 
 HTML = r"""<!doctype html><html><head><meta charset="utf-8">
@@ -140,8 +140,37 @@ function gazebo(x, z){ const g = new THREE.Group();
   g.position.set(x-CX, 0, z-CZ); scene.add(g); }
 function play(x, z){ const cols = ['#f2c14e','#e0723c','#3e8fb0','#e07a9a'];
   cols.forEach((c, i) => { const b = new THREE.Mesh(new THREE.BoxGeometry(4, 3 + i*1.5, 4), new THREE.MeshStandardMaterial({color:c})); b.position.set(x-CX + (i%2)*8 - 4, 3 + i*.75, z-CZ + Math.floor(i/2)*8 - 4); b.castShadow = true; scene.add(b); }); }
-gazebo(cps[0][0], cps[0][1] - 14); gazebo(cps[1][0], cps[1][1] - 14); play(cps[2][0], cps[2][1] - 14);
-const field = new THREE.Mesh(new THREE.PlaneGeometry(50, 30), new THREE.MeshStandardMaterial({color:'#9fd98a'})); field.rotation.x = -Math.PI/2; field.position.set(cps[3][0]-CX, 2.0, cps[3][1]-CZ-19); scene.add(field);
+// amenities in every open space (same places as amenities.py / the 2D master plan)
+const mat = c => new THREE.MeshStandardMaterial({color:c, roughness:.85});
+function box(x, z, w, h, d, c, y=1.4, rot=0){ const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat(c)); m.position.set(x-CX, y + h/2, z-CZ); m.rotation.y = -rot*Math.PI/180; m.castShadow = m.receiveShadow = true; scene.add(m); return m; }
+function disc(x, z, r, c, y=1.45, h=.3){ const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), mat(c)); m.position.set(x-CX, y + h/2, z-CZ); m.receiveShadow = true; scene.add(m); return m; }
+function bench(x, z, rot){ box(x, z, 10, 1.2, 3, '#8a5a36', 2.4, rot); box(x, z, 10, 3, .8, '#6b4428', 3.4, rot); }
+function flowers(x, z, r){ disc(x, z, r, '#6daa55', 1.5, .8); ['#f29bb0','#f6d04d','#ffffff','#e8743b'].forEach((c,i)=>{ const a=i*1.57; disc(x+Math.cos(a)*r*.45, z+Math.sin(a)*r*.45, r*.3, c, 2.3, .6); }); }
+// 2 garden: fountain, flower beds, gazebo, benches
+disc(372, 470, 9, '#ebd9b4'); disc(372, 470, 6.5, '#6ec1e4', 1.8, .4); disc(372, 470, 1.6, '#dff4fb', 1.8, 5);
+[[-22,-10],[22,-10],[-22,10],[22,10]].forEach(([dx,dz]) => { const a = 26*Math.PI/180; flowers(372 + dx*Math.cos(a) - dz*Math.sin(a), 470 + dx*Math.sin(a) + dz*Math.cos(a), 6); });
+gazebo(404, 452); bench(334, 452, 26); bench(392, 494, 26); bench(418, 478, 116);
+// 3 yoga deck with mats
+box(944, 414, 52, .8, 28, '#d9b48a', 1.4, 31);
+['#7fb3d5','#f29bb0','#9bcb7e','#f6d04d'].forEach((c,i) => { for (const j of [-1,1]){ const lx = -16.5 + i*11, lz = j*5.5, a = 31*Math.PI/180;
+  box(944 + lx*Math.cos(a) - lz*Math.sin(a), 414 + lx*Math.sin(a) + lz*Math.cos(a), 7, .3, 9, c, 2.2, 31); } });
+// 4 open-air gym: rubber floor and equipment
+slab([[986,446],[948,462],[968,491],[1007,475]], .5, '#d9825b', 1.4);
+[[963,462],[980,457],[972,478],[989,471]].forEach(([x,z]) => { box(x, z, 2, 9, 2, '#3b4a55', 1.9); box(x, z, 12, 1.2, 1.2, '#3b4a55', 9, -23); });
+// 5 kids' play: soft floor, slide, swings, sand pit, see-saw
+play(1030, 540); disc(1060, 572, 8, '#e8d3a6'); box(1015, 522, 14, 6, 4, '#3e8fb0', 1.4, 48); box(1070, 586, 12, 1.2, 2, '#e07a9a', 2.4, 48);
+// 6 walking track
+for (let i = 0; i < 12; i++){ const t = i/11; box(992 + 49*t, 541 + 78*t, 9, .3, 5, '#ebd9b4', 1.4, 57); }
+[0.1,0.35,0.6,0.85].forEach(t => flowers(998 + 49*t, 538 + 78*t, 3.5));
+// 7 multipurpose ground with stage, 8 temple
+box(582, 690, 100, .3, 52, '#b7db9f', 1.4, 60); box(612, 738, 28, 3, 12, '#c9a96b', 1.4, 60);
+{ const tx = 548, tz = 752; box(tx, tz, 22, 12, 18, '#f3e4c4', 1.4); const sh = new THREE.Mesh(new THREE.ConeGeometry(8, 18, 4), mat('#e8743b')); sh.position.set(tx-CX, 22.4, tz-CZ); sh.rotation.y = Math.PI/4; sh.castShadow = true; scene.add(sh);
+  const fl = new THREE.Mesh(new THREE.ConeGeometry(1.4, 4, 3), mat('#e8743b')); fl.position.set(tx-CX+2, 34, tz-CZ); fl.rotation.z = -Math.PI/2; scene.add(fl); box(tx, tz, .5, 6, .5, '#8e3422', 30); }
+// 9 sit-out and 10 landscaped corners
+flowers(481, 537, 4.5); bench(472, 544, 29); bench(489, 528, 114);
+flowers(358, 548, 4.2); bench(363, 556, 30); flowers(483, 619, 4.2); bench(476, 609, -30);
+// 11 street lights
+for (const [x, z] of D.lights){ box(x, z, .7, 14, .7, '#4a4f55', .6); const l = new THREE.Mesh(new THREE.SphereGeometry(1.3, 8, 6), new THREE.MeshStandardMaterial({color:'#fff4c2', emissive:'#f6b940', emissiveIntensity:.7})); l.position.set(x-CX, 15.4, z-CZ); scene.add(l); }
 // grand entry gate
 { const g = new THREE.Group(); const stone = new THREE.MeshStandardMaterial({color:'#ead7ae', roughness:.7}), bronze = new THREE.MeshStandardMaterial({color:'#b08d57', roughness:.5, metalness:.3});
   for (const sx of [-1, 1]){
