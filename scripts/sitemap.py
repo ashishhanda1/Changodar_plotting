@@ -10,14 +10,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 G = json.load(open(os.path.join(ROOT, "assets/brochure/site_geometry.json")))
 
 # plot-area bands in sq yd (net plot area), light to dark
-BANDS = [(0, 80, "62 – 79", "#FFF1D0"), (80, 90, "80 – 90", "#FBDDA0"), (90, 100, "90 – 99", "#F6C16E"),
-         (100, 120, "100 – 119", "#EEA157"), (120, 999, "120 – 190", "#DF7F45")]
+# plot-size bands in sq yd SBU (super built-up), the bands Ashish uses in his area table, light to dark
+BANDS = [(0, 140, "Up to 140", "#FFF1D0"), (140, 150, "141 – 150", "#FBDDA0"), (150, 160, "151 – 160", "#F6C16E"),
+         (160, 170, "161 – 170", "#EEA157"), (170, 180, "171 – 180", "#E58A4C"), (180, 9999, "Above 180", "#C9642E")]
+SBU_FACTOR = 0.61   # plot area / SBU area
+
+def sbu(sqm, conv=1.196):
+    """Plot size in sq yd SBU from net plot area in sq m (matches Ashish's r1 table exactly)."""
+    return sqm / SBU_FACTOR * conv
 ROAD, COP, OPEN, INK = "#C7CCD1", "#B9E0AE", "#E2EEDB", "#1C2B2A"
 GATE_XY = (641, 790)   # bottom road opening, next to plot 129 (to be confirmed)
 
-def band(sqyd):
+def band(sbu_yd):
     for i, (lo, hi, lab, col) in enumerate(BANDS):
-        if lo <= sqyd < hi: return i
+        if lo < sbu_yd <= hi or (i == 0 and sbu_yd <= hi): return i
     return len(BANDS) - 1
 
 def _pts(p): return " ".join(f"{x},{y}" for x, y in p)
@@ -36,14 +42,14 @@ def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(188, 4
     for name, d in G["cops"].items():
         o.append(f'<polygon points="{_pts(d["poly"])}" fill="{COP}" stroke="{COP}" stroke-width="2.5" stroke-linejoin="round"/>')
     for n, d in G["plots"].items():
-        col = BANDS[band(areas_sqm[int(n)] * conv)][3]
+        col = BANDS[band(sbu(areas_sqm[int(n)], conv))][3]
         stroke = ' stroke="#B5452F" stroke-width="2.5"' if highlight and int(n) in highlight else ""
         o.append(f'<polygon points="{_pts(d["poly"])}" fill="{col}"{stroke}/>')
     for n, d in G["plots"].items():
         cx, cy = d["c"]
         if show_areas:
             o.append(f'<text x="{cx}" y="{cy + 0.6}" font-size="8.6" font-weight="700" text-anchor="middle" fill="{INK}">{n}</text>'
-                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{areas_sqm[int(n)] * conv:.1f}</text>')
+                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{sbu(areas_sqm[int(n)], conv):.1f}</text>')
         else:
             o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="600" text-anchor="middle" fill="{INK}">{n}</text>')
     if show_labels:

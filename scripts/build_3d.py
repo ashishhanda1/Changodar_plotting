@@ -8,7 +8,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import build_masterplan as MPL
 import build_brochure as B
-from sitemap import G, BANDS, band, GATE_XY
+from sitemap import G, BANDS, band, sbu, GATE_XY
 from playwright.sync_api import sync_playwright
 
 ROOT = B.ROOT
@@ -23,7 +23,7 @@ for d in G["cops"].values():
 cop_trees = [p for d in G["cops"].values() for p in MPL.ring_trees(d["poly"], 4, 15)]
 data = {
     "site": G["site"], "other": G["other"],
-    "plots": {n: {"poly": d["poly"], "c": d["c"], "col": BANDS[band(MPL.AREAS[int(n)] * B.CONV)][3]} for n, d in G["plots"].items()},
+    "plots": {n: {"poly": d["poly"], "c": d["c"], "col": BANDS[band(sbu(MPL.AREAS[int(n)]))][3]} for n, d in G["plots"].items()},
     "cops": [{"poly": d["poly"], "c": d["c"]} for d in G["cops"].values()],
     "copPaths": cop_paths,
     "roadTrees": MPL.ROAD_TREES, "beltTrees": MPL.BELT_TREES, "copTrees": cop_trees, "openTrees": MPL.OPEN_TREES,

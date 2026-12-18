@@ -45,7 +45,7 @@ reg = sup * SELL
 start = min(AREAS) / (1 - LOAD) * CONV * SELL
 V = dict(
     plots=len(AREAS), common=4, roadpct=f"{road / land * 100:.0f}",
-    popular=f"{pop_yd:.1f}", popular_sqm=f"{pop_sqm:g}", popcount=pop_count, popsqft=f"{pop_sqm * 10.764:,.0f}",
+    popular=f"{sup:.1f}", popular_sqm=f"{pop_sqm:g}", popcount=pop_count, popsqft=f"{pop_sqm * 10.764:,.0f}",
     sup=f"{sup:.1f}", sell=inr(SELL), reg=inr(reg), dp=inr(sup * (SELL - DPDISC)),
     emi=inr(reg * (1 + RATE * TENURE / 12) / TENURE), dpdays=DPDAYS, dpdisc=DPDISC, rate=f"{RATE * 100:g}",
     start=f"{start / 1e5:.1f}", cop=f"{cop:,.0f}",
@@ -53,8 +53,9 @@ V = dict(
 FACTS = [f"{land:,.0f} SQM", f"{sum(AREAS):,.0f} SQM", f"{road:,.0f} SQM ({road/land*100:.1f}%)",
          f"{cop:,.0f} SQM ({cop/land*100:.1f}%)"]
 yd = [a * CONV for a in AREAS]
-BANDS = [(0, 80, "62 – 79"), (80, 90, "80 – 90"), (90, 100, "90 – 99"), (100, 120, "100 – 119"), (120, 999, "120 – 190")]
-BAND_ROWS = [(lab, sum(1 for y in yd if lo <= y < hi)) for lo, hi, lab in BANDS]
+import sitemap as _SM
+SBU_YD = [_SM.sbu(a, CONV) for a in AREAS]          # plot sizes in sq yd SBU (super built-up)
+BAND_ROWS = [(lab, sum(1 for y in SBU_YD if _SM.band(y) == k)) for k, (lo, hi, lab, c) in enumerate(_SM.BANDS)]
 assert sum(n for _, n in BAND_ROWS) == 172
 
 def f(s): return html.escape(s.format(**V))
@@ -186,7 +187,7 @@ h3 { font-size: 15pt; color: #0E4D4A; margin: 0 0 4mm; font-weight: 700 }
 .mapbox { background: #FFF; border: 1px solid #E3DCCD; border-radius: 3mm; padding: 4mm }
 .mapbox { padding: 2mm 3mm }
 .mapbox.mp { padding: 0; overflow: hidden; background: #CFE5BE; display: flex; justify-content: center }
-.mapbox.mp svg { width: auto !important; height: 136mm }
+.mapbox.mp svg { width: auto !important; height: 126mm }
 .akey { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1mm 3mm; margin-top: 2.5mm; font-size: 7.6pt; line-height: 1.2; color: #24302B }
 .akey div { display: flex; gap: 1.6mm; align-items: center }
 .akey i { flex: none; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #0E4D4A; color: #F6B940; font-style: normal; font-weight: 700; font-size: 6.4pt; display: flex; align-items: center; justify-content: center }
@@ -194,8 +195,8 @@ h3 { font-size: 15pt; color: #0E4D4A; margin: 0 0 4mm; font-weight: 700 }
 .legend { display: flex; gap: 6mm; font-size: 9.5pt; margin-top: 3mm; color: #44504F; align-items: center; flex-wrap: wrap }
 .sw { display: inline-block; width: 5mm; height: 3.5mm; border-radius: 1mm; vertical-align: -0.5mm; margin-right: 1.5mm }
 .note { font-size: 8.5pt; color: #6B7473; margin-left: auto }
-.sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 5mm; align-items: start }
-.sizes th, .sizes td { padding: 1.4mm 3mm }
+.sizes { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6mm; margin-top: 3.5mm; align-items: start }
+.sizes th, .sizes td { padding: 1.1mm 3mm; white-space: nowrap }
 table { border-collapse: collapse; width: 100% }
 th, td { padding: 2.2mm 3mm; font-size: 10.5pt; text-align: left; border-bottom: 1px solid #E3DCCD }
 th { background: #0E4D4A; color: #FFF; font-weight: 600 }

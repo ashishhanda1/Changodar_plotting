@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT, OUT, S, V = B.ROOT, B.OUT, B.S, B.V
 IMG = os.path.join(ROOT, "assets/brochure/premium")
-yd = [a * B.CONV for a in B.AREAS]
+yd = B.SBU_YD   # plot sizes in sq yd SBU
 import json as _json
 _R = _json.load(open(os.path.join(ROOT, "assets/brochure/roadmap/route_osrm.json")))["routes"][0]
 V2 = dict(V, minyd=f"{min(yd):.0f}", maxyd=f"{max(yd):.0f}", km=f"{_R['distance'] / 1000:.1f}")

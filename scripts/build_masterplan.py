@@ -9,7 +9,7 @@ import html, math, os, random, sys
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import build_brochure as B
-from sitemap import G, BANDS, band, GATE_XY
+from sitemap import G, BANDS, band, sbu, GATE_XY
 from sitemap_strings import M
 import amenities as AM
 import doc_control as DC
@@ -101,7 +101,7 @@ def masterplan_svg(t, crop=(205, 28, 930, 860), areas=True):
         o.append(f'<polygon points="{P(p)}" fill="url(#lawn)"/>')
     # plots
     for n, d in G["plots"].items():
-        col = BANDS[band(AREAS[int(n)] * B.CONV)][3]
+        col = BANDS[band(sbu(AREAS[int(n)]))][3]
         o.append(f'<polygon points="{P(d["poly"])}" fill="{col}" stroke="#FFFDF6" stroke-width="1.2" stroke-linejoin="round"/>')
     # common plots: lawns with trees round the edge (and a walking path except in the garden)
     for k, (name, d) in enumerate(G["cops"].items()):
@@ -127,7 +127,7 @@ def masterplan_svg(t, crop=(205, 28, 930, 860), areas=True):
         cx, cy = d["c"]
         if areas:
             o.append(f'<text x="{cx}" y="{cy + 0.6}" font-size="8.6" font-weight="700" text-anchor="middle" fill="#1C2B2A">{n}</text>'
-                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{AREAS[int(n)] * B.CONV:.1f}</text>')
+                     f'<text x="{cx}" y="{cy + 7.6}" font-size="5.6" font-weight="600" text-anchor="middle" fill="#6A4A2A">{sbu(AREAS[int(n)]):.1f}</text>')
         else:
             o.append(f'<text x="{cx}" y="{cy + 3.4}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1C2B2A">{n}</text>')
     # common plot labels
@@ -211,7 +211,7 @@ def page(lang):
     t = dict(B.S[lang]); t.update(M[lang]); t.update(MP[lang])
     css = CSS.replace("FONT", t["font"])
     counts = [0] * len(BANDS)
-    for a in AREAS.values(): counts[band(a * B.CONV)] += 1
+    for a in AREAS.values(): counts[band(sbu(a))] += 1
     leg = "".join(f'<i class="sw" style="background:{c}"></i><span>{lab} {html.escape(t["size_unit"])}</span><span class="n">{counts[k]} {html.escape(t["legend_plots"])}</span>'
                   for k, (_, _, lab, c) in enumerate(BANDS))
     leg += (f'<i class="sw" style="background:#7B848A"></i><span>{html.escape(t["legend_road"])}</span><span></span>'
@@ -242,7 +242,7 @@ MP = {
         "cop_uses": ["Garden", "Yoga lawn", "Kids' play area", "Multipurpose ground"],
         "at_every": "Infrastructure", "stmt_title": "Area statement",
         "stmt": ["{n} residential plots", "RCC internal roads", "4 common plots", "Total site area"],
-        "area_hint": "Inside each plot: plot number, and below it the plot area in sq yd. Area and price of every plot are in the plot directory.",
+        "area_hint": "Inside each plot: plot number, and below it the plot size in sq yd SBU (super built-up). Size and price of every plot are in the plot schedule.",
         "legend_trees": "Tree plantation", "legend_wall": "Compound wall",
         "mp_amenities": ["RCC internal roads", "Tree-lined roads", "Water to every plot", "Power to every plot",
                          "Boundary plantation", "Compound wall"],
@@ -251,7 +251,7 @@ MP = {
         "cop_uses": ["बगीचा", "योग लॉन", "बच्चों का खेल क्षेत्र", "बहुउपयोगी मैदान"],
         "at_every": "बुनियादी सुविधाएँ", "stmt_title": "क्षेत्रफल विवरण",
         "stmt": ["{n} रिहायशी प्लॉट", "RCC अंदरूनी सड़कें", "4 कॉमन प्लॉट", "कुल साइट क्षेत्रफल"],
-        "area_hint": "हर प्लॉट में: प्लॉट नंबर, और उसके नीचे वर्ग गज में प्लॉट का क्षेत्रफल। हर प्लॉट का क्षेत्रफल और कीमत प्लॉट सूची में है।",
+        "area_hint": "हर प्लॉट में: प्लॉट नंबर, और उसके नीचे वर्ग गज SBU (सुपर बिल्ट-अप) में प्लॉट साइज़। हर प्लॉट का साइज़ और कीमत प्लॉट सूची में है।",
         "legend_trees": "पेड़ लगाए जाएँगे", "legend_wall": "कंपाउंड वॉल",
         "mp_amenities": ["RCC अंदरूनी सड़कें", "पेड़ों से सजी सड़कें", "हर प्लॉट तक पानी", "हर प्लॉट तक बिजली",
                          "चारों ओर पेड़", "कंपाउंड वॉल"],
@@ -260,7 +260,7 @@ MP = {
         "cop_uses": ["બગીચો", "યોગ લોન", "બાળકોનો રમત વિસ્તાર", "બહુહેતુક મેદાન"],
         "at_every": "માળખાકીય સુવિધાઓ", "stmt_title": "ક્ષેત્રફળ વિગત",
         "stmt": ["{n} રહેણાંક પ્લોટ", "RCC આંતરિક રસ્તા", "4 કોમન પ્લોટ", "કુલ સાઇટ ક્ષેત્રફળ"],
-        "area_hint": "દરેક પ્લોટમાં: પ્લોટ નંબર, અને તેની નીચે ચો. વારમાં પ્લોટનું ક્ષેત્રફળ. દરેક પ્લોટનું ક્ષેત્રફળ અને કિંમત પ્લોટ યાદીમાં છે.",
+        "area_hint": "દરેક પ્લોટમાં: પ્લોટ નંબર, અને તેની નીચે ચો. વાર SBU (સુપર બિલ્ટ-અપ) માં પ્લોટ સાઇઝ. દરેક પ્લોટની સાઇઝ અને કિંમત પ્લોટ યાદીમાં છે.",
         "legend_trees": "વૃક્ષારોપણ", "legend_wall": "કમ્પાઉન્ડ વોલ",
         "mp_amenities": ["RCC આંતરિક રસ્તા", "વૃક્ષોવાળા રસ્તા", "દરેક પ્લોટ સુધી પાણી", "દરેક પ્લોટ સુધી વીજળી",
                          "ચારે બાજુ વૃક્ષો", "કમ્પાઉન્ડ વોલ"],

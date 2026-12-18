@@ -6,7 +6,7 @@ Writes output/brochure/Aashray_Homes_Site_Map_<Lang>.pdf
 import html, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import build_brochure as B
-from sitemap import svg, BANDS, band, ROAD, COP, OPEN, G
+from sitemap import svg, BANDS, band, sbu, ROAD, COP, OPEN, G
 from sitemap_strings import M
 import amenities as AM
 import doc_control as DC
@@ -64,7 +64,7 @@ def build(lang):
     f = B.f
     css = CSS.replace("FONT", t["font"])
     counts = [0] * len(BANDS)
-    for a in AREAS.values(): counts[band(a * B.CONV)] += 1
+    for a in AREAS.values(): counts[band(sbu(a))] += 1
     leg = "".join(f'<i class="sw" style="background:{c}"></i><span>{lab} {html.escape(t["size_unit"])}</span><span class="n">{counts[k]} {html.escape(t["legend_plots"])}</span>'
                   for k, (_, _, lab, c) in enumerate(BANDS))
     leg += (f'<i class="sw" style="background:{ROAD}"></i><span>{html.escape(t["legend_road"])}</span><span></span>'
@@ -85,9 +85,9 @@ def build(lang):
   </aside></div></section>"""
     rows = []
     for n in range(1, 173):
-        a = AREAS[n]; yd = a * B.CONV; sbu = a / (1 - B.LOAD) * B.CONV
-        c = BANDS[band(yd)][3]
-        rows.append(f'<tr><td class="pn"><span class="chip" style="background:{c}"></span>{n}</td><td>{a:.2f}</td><td>{yd:.1f}</td><td>{sbu:.1f}</td><td>{sbu * B.SELL / 1e5:.2f}</td></tr>')
+        y = sbu(AREAS[n])
+        c = BANDS[band(y)][3]
+        rows.append(f'<tr><td class="pn"><span class="chip" style="background:{c}"></span>{n}</td><td>{y:.1f}</td><td>{y * B.SELL / 1e5:.2f}</td><td>{y * (B.SELL - B.DPDISC) / 1e5:.2f}</td></tr>')
     head = "<tr>" + "".join(f"<th>{html.escape(h)}</th>" for h in t["dir_head"]) + "</tr>"
     per = 43
     cols = "".join(f'<table>{head}{"".join(rows[i:i + per])}</table>' for i in range(0, 172, per))
