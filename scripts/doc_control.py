@@ -12,11 +12,13 @@ DOCS = {
     "MP": ("AH-MP-001", "Master plan (A3)"),
     "SM": ("AH-SM-001", "Site map and plot directory (A3)"),
 }
-REV = {"BR": 1, "PB": 1, "MB": 1, "MP": 1, "SM": 1}
+REV = {"BR": 2, "PB": 2, "MB": 2, "MP": 2, "SM": 2}
 DATE = {"BR": "18-12-2026", "PB": "18-12-2026", "MB": "18-12-2026", "MP": "18-12-2026", "SM": "18-12-2026"}
 HISTORY = [
     ("18-12-2026", "all", "Rev 01: first numbered issue. Master plan rebuilt from the Option 5 plot numbers and areas, "
                           "amenities added in every open space, plot areas printed on the maps."),
+    ("18-12-2026", "all", "Rev 02: layout re1. Road towards Phase 3A and the black-top road along the nala "
+                          "added to the master plan, site map and 3D views. Plots unchanged."),
 ]
 WORDS = {"en": ("Doc No.", "Rev"), "hi": ("दस्तावेज़ सं.", "संशोधन"), "gu": ("દસ્તાવેજ નં.", "સુધારો")}
 

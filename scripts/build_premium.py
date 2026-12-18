@@ -277,7 +277,7 @@ def premium_html(lang):
 </div>{pn(9)}</section>
 
 <section class="pg"><div class="mpl">
- <div class="map">{MPL.masterplan_svg({**s, **mm, **MPL.MP[lang]}, crop=(215, 35, 915, 835))}</div>
+ <div class="map">{MPL.masterplan_svg({**s, **mm, **MPL.MP[lang]}, crop=(188, 35, 945, 835))}</div>
  <div class="txt" style="padding:9mm 9mm 8mm">{bgwaves()}{head(t['amen_h'])}<p class="lead" style="font-size:8pt">{f(t['amen_p'])}</p>
   <div class="akey">{''.join(f'<div><i>{n}</i><span>{e(lab)}</span></div>' for n, lab in AM.items(lang))}</div>
   <div class="note">{e(MPL.MP[lang]['area_hint'])}</div></div>

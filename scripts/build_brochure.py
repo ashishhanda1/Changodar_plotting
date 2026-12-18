@@ -279,7 +279,7 @@ def page_html(lang):
 <section class="page"><div class="pad">
   <p class="kicker">{html.escape(t['p3_kicker'])}</p>
   <h2>{html.escape(t['p3_title'])}</h2>
-  <div class="mapbox mp">{MPL.masterplan_svg({**t, **M[lang], **MPL.MP[lang]}, crop=(215, 35, 915, 835))}</div>
+  <div class="mapbox mp">{MPL.masterplan_svg({**t, **M[lang], **MPL.MP[lang]}, crop=(188, 35, 945, 835))}</div>
   <div class="akey">{''.join(f'<div><i>{n}</i><span>{html.escape(lab)}</span></div>' for n, lab in AM.items(lang))}</div>
   <p class="anote">{html.escape(MPL.MP[lang]['area_hint'])} {html.escape(t['layout_note'])}</p>
   <div class="sizes">

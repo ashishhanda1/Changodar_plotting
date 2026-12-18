@@ -119,3 +119,59 @@ def features_svg():
 
 def lamp(x, y):
     return f'<circle cx="{x}" cy="{y}" r="2.6" fill="#FFF4C2" opacity=".55"/><circle cx="{x}" cy="{y}" r="1.3" fill="#F6B940" stroke="#5E5A4A" stroke-width=".5"/>'
+
+# ---------- surroundings shown on layout re1 (2026-12-18) ----------
+# The main RCC road continues north-west out of the site "towards Phase 3A", and a black-top road
+# runs along the nala just outside the building control line on the east side.
+import math as _m
+_U = (0.887, 0.462)                                   # direction of the main diagonal RCC road
+_E1, _E2 = (283.0, 447.8), (269.2, 480.8)              # the road's open end on the site boundary
+def phase3a_road(length=90):
+    dx, dy = -_U[0] * length, -_U[1] * length
+    a, b = (_E1[0] + _U[0] * 4, _E1[1] + _U[1] * 4), (_E2[0] + _U[0] * 4, _E2[1] + _U[1] * 4)
+    return [a, b, (_E2[0] + dx, _E2[1] + dy), (_E1[0] + dx, _E1[1] + dy)]
+PHASE3A_ARROW = ((238, 452), (196, 430))              # tail, head
+PHASE3A_LABEL = (262, 401, 27.5)                      # x, y, rotation
+_A, _B = (965.0, 349.0), (1133.0, 587.0)               # black-top road line from the layout
+_L = _m.hypot(_B[0] - _A[0], _B[1] - _A[1]); _u = ((_B[0] - _A[0]) / _L, (_B[1] - _A[1]) / _L); _n = (-_u[1], _u[0])
+def _band(d0, d1, t0=-120, t1=None):
+    t1 = _L + 160 if t1 is None else t1
+    P = lambda t, d: (round(_A[0] + _u[0] * t + _n[0] * d, 1), round(_A[1] + _u[1] * t + _n[1] * d, 1))
+    return [P(t0, d0), P(t1, d0), P(t1, d1), P(t0, d1)]
+BLACKTOP = _band(-11, 11)                              # about 6 m wide, centred on the layout line
+NALA = _band(-34, -17)
+BLACKTOP_LABEL = (1078, 508, _m.degrees(_m.atan2(_u[1], _u[0])))
+CTX = {"en": {"phase3a": "TOWARDS PHASE 3A", "blacktop": "BLACK-TOP ROAD ALONG NALA"},
+       "hi": {"phase3a": "फेज़ 3A की ओर", "blacktop": "नाले के किनारे डामर सड़क"},
+       "gu": {"phase3a": "ફેઝ 3A તરફ", "blacktop": "નાળા કિનારે ડામર રોડ"}}
+
+def _head(tx, ty, hx, hy, L=10, W=6):
+    l = _m.hypot(hx - tx, hy - ty); ux, uy = (hx - tx) / l, (hy - ty) / l
+    bx, by = hx - ux * L, hy - uy * L
+    return [(hx + ux * 2, hy + uy * 2), (round(bx - uy * W, 1), round(by + ux * W, 1)), (round(bx + uy * W, 1), round(by - ux * W, 1))]
+
+def near_blacktop(x, y, pad=3):
+    d = (x - _A[0]) * _n[0] + (y - _A[1]) * _n[1]
+    return -34 - pad < d < 11 + pad
+
+def _pts(p): return " ".join(f"{x},{y}" for x, y in p)
+
+def context_svg(lang, road="#7B848A", blacktop="#3E4448"):
+    """Black-top road + nala (drawn under the site) and the road stub towards Phase 3A (drawn over the wall)."""
+    under = (f'<polygon points="{_pts(NALA)}" fill="#8EC5E0" stroke="#6AAED0" stroke-width="1"/>'
+             f'<polygon points="{_pts(BLACKTOP)}" fill="{blacktop}"/>'
+             f'<path d="M{_pts([_band(0, 0)[0], _band(0, 0)[1]]).replace(" ", " L")}" stroke="#F4F1E8" stroke-width="1.2" stroke-dasharray="7 7"/>')
+    x, y, a = BLACKTOP_LABEL
+    bw = len(CTX[lang]["blacktop"]) * (6.2 if lang == "en" else 5) + 10
+    under += (f'<g transform="rotate({a:.1f} {x} {y})"><rect x="{x - bw / 2}" y="{y - 7}" width="{bw}" height="14" fill="{blacktop}"/>'
+              f'<text x="{x}" y="{y + 2.8}" font-size="8" font-weight="700" letter-spacing="1" '
+              f'text-anchor="middle" fill="#FFFFFF">{html.escape(CTX[lang]["blacktop"])}</text></g>')
+    (tx, ty), (hx, hy) = PHASE3A_ARROW
+    over = (f'<polygon points="{_pts(phase3a_road())}" fill="{road}"/>'
+            f'<path d="M{tx} {ty} L{hx} {hy}" stroke="#F6B940" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<polygon points="{_pts(_head(tx, ty, hx, hy))}" fill="#F6B940"/>')
+    lx, ly, la = PHASE3A_LABEL
+    w = len(CTX[lang]["phase3a"]) * (5.4 if lang == "en" else 4.6) + 12
+    over += (f'<g transform="rotate({la} {lx} {ly})"><rect x="{lx - w / 2}" y="{ly - 9}" width="{w}" height="14" rx="3" fill="#0E4D4A"/>'
+             f'<text x="{lx}" y="{ly + 1.6}" font-size="7.6" font-weight="700" text-anchor="middle" fill="#F6B940">{html.escape(CTX[lang]["phase3a"])}</text></g>')
+    return under, over

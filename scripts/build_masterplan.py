@@ -52,7 +52,8 @@ gx, gy = GATE_XY
 near_gate = lambda x, y: math.hypot(x - gx, y - gy) < 42
 ROAD_TREES = walk(road, 17, 3.6, skip=near_gate)
 belt = cv2.dilate(site, np.ones((int(15 * K),) * 2, np.uint8))
-BELT_TREES = walk(belt, 13, 0, skip=lambda x, y: abs(x - gx) < 34 and y > gy - 20)
+BELT_TREES = walk(belt, 13, 0, skip=lambda x, y: (abs(x - gx) < 34 and y > gy - 20) or math.hypot(x - 262, y - 452) < 40
+                  or AM.near_blacktop(x, y))
 # the leftover open pieces now hold amenities (amenities.py), so no random trees there
 OPEN_TREES = []
 # street lights along every road, set a little further in than the road trees
@@ -81,7 +82,7 @@ def tree(x, y, s=1.0, kind="tree"):
     r = 5 * s * random.uniform(0.85, 1.12)
     return f'<use href="#{kind}" x="{x - r:.1f}" y="{y - r:.1f}" width="{2 * r:.1f}" height="{2 * r:.1f}"/>'
 
-COP_LABEL_XY = [(318, 404), (1040, 398), (1090, 620), (575, 616)]
+COP_LABEL_XY = [(368, 396), (905, 352), (1090, 620), (575, 616)]
 
 def masterplan_svg(t, crop=(205, 28, 930, 860), areas=True):
     x0, y0, w, h = crop
@@ -90,9 +91,12 @@ def masterplan_svg(t, crop=(205, 28, 930, 860), areas=True):
     # approach road from the gate to the bottom edge
     o.append(f'<path d="M{gx-16} {gy-6} L{gx-20} {y0+h} L{gx+20} {y0+h} L{gx+16} {gy-6} Z" fill="#6E767C"/>')
     o.append(f'<path d="M{gx} {gy+40} V{y0+h}" stroke="#F4F1E8" stroke-width="1.6" stroke-dasharray="6 6"/>')
+    ctx_under, ctx_over = AM.context_svg(t["lang"])
+    o.append(ctx_under)
     # site: compound wall + road surface
     o.append(f'<polygon points="{P(G["site"])}" fill="#7B848A" stroke="#C9B48A" stroke-width="5" stroke-linejoin="round"/>')
     o.append(f'<polygon points="{P(G["site"])}" fill="none" stroke="#A8915F" stroke-width="1" stroke-linejoin="round"/>')
+    o.append(ctx_over)
     for p in G["other"]:
         o.append(f'<polygon points="{P(p)}" fill="url(#lawn)"/>')
     # plots

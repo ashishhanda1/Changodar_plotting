@@ -22,12 +22,15 @@ def band(sqyd):
 
 def _pts(p): return " ".join(f"{x},{y}" for x, y in p)
 
-def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(232, 45, 888, 800), show_areas=True, amenities=True):
+def svg(areas_sqm, t, conv=1.196, highlight=None, show_labels=True, crop=(188, 45, 945, 800), show_areas=True, amenities=True):
     """areas_sqm: {plot_no: sqm}. t: strings with road, cop_label, gate keys."""
     x0, y0, w, h = crop
     o = [f'<svg viewBox="{x0} {y0} {w} {h}" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" '
          f'aria-label="{html.escape(t["map_aria"])}" style="display:block">']
+    ctx_under, ctx_over = AM.context_svg(t.get("lang", "en"), road=ROAD, blacktop="#5A6066")
+    if show_labels: o.append(ctx_under)
     o.append(f'<polygon points="{_pts(G["site"])}" fill="{ROAD}" stroke="{ROAD}" stroke-width="3" stroke-linejoin="round"/>')
+    if show_labels: o.append(ctx_over)
     for p in G["other"]:
         o.append(f'<polygon points="{_pts(p)}" fill="{OPEN}"/>')
     for name, d in G["cops"].items():

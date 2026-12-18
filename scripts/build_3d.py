@@ -27,7 +27,7 @@ data = {
     "cops": [{"poly": d["poly"], "c": d["c"]} for d in G["cops"].values()],
     "copPaths": cop_paths,
     "roadTrees": MPL.ROAD_TREES, "beltTrees": MPL.BELT_TREES, "copTrees": cop_trees, "openTrees": MPL.OPEN_TREES,
-    "gate": GATE_XY, "lights": MPL.LIGHTS, "brand": B.S[lang]["brand"], "homes": homes,
+    "gate": GATE_XY, "lights": MPL.LIGHTS, "p3a": MPL.AM.phase3a_road(200), "blacktop": MPL.AM.BLACKTOP, "nala": MPL.AM.NALA, "brand": B.S[lang]["brand"], "homes": homes,
 }
 
 HTML = r"""<!doctype html><html><head><meta charset="utf-8">
@@ -67,11 +67,13 @@ const wallMat = new THREE.MeshStandardMaterial({color:'#e8d6b0', roughness:.8});
 for (let i = 0; i < D.site.length; i++){
   const a = D.site[i], b = D.site[(i+1) % D.site.length];
   const mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2, len = Math.hypot(b[0]-a[0], b[1]-a[1]);
-  if (Math.hypot(mx-gx, my-gy) < 26) continue;
+  if (Math.hypot(mx-gx, my-gy) < 26 || Math.hypot(mx-276, my-464) < 22) continue;
   const w = new THREE.Mesh(new THREE.BoxGeometry(len + 1.2, 6.5, 1.4), wallMat);
   w.position.set(mx - CX, 3.25, my - CZ); w.rotation.y = -Math.atan2(b[1]-a[1], b[0]-a[0]);
   w.castShadow = w.receiveShadow = true; scene.add(w);
 }
+// road towards Phase 3A, black-top road and nala outside the east boundary
+slab(D.p3a, 0.6, '#6c747a'); slab(D.blacktop, 0.5, '#3e4448'); slab(D.nala, 0.2, '#7fb8d6', -0.1, 0.3);
 // open pieces and common plots
 for (const p of D.other) slab(p, 1.0, '#8cc56f');
 for (const c of D.cops) slab(c.poly, 1.2, '#7cc062');
